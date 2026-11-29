@@ -1,0 +1,152 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import CMS from "../../data/cms-data.mjs";
+
+const social = CMS.siteSettings.socialLinks;
+const external = (href: string, label: string, className = "button") => <a className={className} href={href} target="_blank" rel="noreferrer">{label}</a>;
+
+function SocialLinks() {
+  return <div className="social-row">{social.map((item: any) => <a className={`social-chip social-${item.label.toLowerCase()}`} key={item.label} href={item.url} target="_blank" rel="noreferrer"><i className={`fa-brands ${item.label === "Instagram" ? "fa-instagram" : "fa-facebook-f"}`} aria-hidden="true"/><span>{item.label}</span></a>)}</div>;
+}
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState("");
+  const groups = [
+    { title: "Nasi podopieczni", links: [["Do adopcji", "adopcja"], ["Koty w potrzebie", "koci-mikolaj"], ["Adoptowane", "adoptowane"], ["Za Tęczowym Mostem", "teczowy-most"]] },
+    { title: "Daj dom", links: [["Dom stały", "dom-staly"], ["Dom tymczasowy", "dom-tymczasowy"]] },
+    { title: "Jak pomóc?", links: [["Pomoc rzeczowa", "pomoc-rzeczowa"], ["Ocalone Łapki", "ocalone-lapki"], ["Bazarek", "bazarek"], ["Wsparcie finansowe", "wsparcie-finansowe"], ["1,5% podatku", "podatek"]] }
+  ];
+  useEffect(() => {
+    const close = (event: MouseEvent) => { if (!(event.target as HTMLElement).closest(".desktop-nav")) setDesktopOpen(""); };
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, []);
+  const links = (mobile = false) => <>
+    {groups.map(group => <details className={mobile ? "mobile-nav-group" : "nav-group"} key={group.title} open={mobile ? undefined : desktopOpen === group.title} >
+      <summary onClick={!mobile ? (event) => { event.preventDefault(); setDesktopOpen(desktopOpen === group.title ? "" : group.title); } : undefined}>{group.title}<i className="fa-solid fa-chevron-down" aria-hidden="true"/></summary>
+      <div className={mobile ? "mobile-submenu" : "nav-menu"}>{group.links.map(([label, route]) => <a key={route} href={`/#${route}`} onClick={() => { setOpen(false); setDesktopOpen(""); }}>{label}</a>)}</div>
+    </details>)}
+    <a className={mobile ? "" : "nav-link"} href="/#wolontariat" onClick={() => setOpen(false)}>Wolontariat</a>
+    <a className={mobile ? "" : "nav-link"} href="/#kontakt" onClick={() => setOpen(false)}>Kontakt</a>
+  </>;
+  return <header className="site-header"><div className="container header-inner">
+    <a className="brand" href="/" aria-label="Kociamberki — strona główna"><img className="brand-logo" src="/assets/logo-kociamberki.png" alt="Logo Kociamberków: kot w dłoniach"/><span><span className="brand-name">kociamberki</span><span className="brand-sub">MRUCZĄCA PRZYSTAŃ · POZNAŃ</span></span></a>
+    <nav className="desktop-nav" aria-label="Główna nawigacja">{links()}</nav>
+    <div className="header-actions"><a className="support-button" href="/#wsparcie-finansowe"><i className="fa-solid fa-heart" aria-hidden="true"/> Wesprzyj nas</a><button className="menu-toggle" aria-label={open ? "Zamknij menu" : "Otwórz menu"} aria-expanded={open} onClick={() => setOpen(!open)}><i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"}`}/></button></div>
+  </div>{open && <nav className="container mobile-menu open" aria-label="Menu mobilne">{links(true)}<a className="mobile-support" href="/#wsparcie-finansowe" onClick={() => setOpen(false)}>🩷 Wesprzyj nas</a></nav>}</header>;
+}
+
+export function Footer() {
+  const s = CMS.siteSettings;
+  return <footer className="site-footer"><div className="container"><div className="footer-grid"><div><div className="footer-brand"><img className="brand-logo footer-logo" src="/assets/logo-kociamberki.png" alt="Logo Kociamberków"/><span><span className="brand-name">{s.shortName}</span><span className="brand-sub">MRUCZĄCA PRZYSTAŃ · POZNAŃ</span></span></div><p className="footer-copy">Pomagamy kotom bezdomnym, zmieniając ich życia na lepsze. Bo bezdomne nie znaczy niekochane.</p><SocialLinks/></div><div><h3 className="footer-heading">Dane stowarzyszenia</h3><div className="footer-links"><span>NIP: {s.nip}</span><span>REGON: {s.regon}</span></div></div><div><h3 className="footer-heading">Kocie sprawy</h3><div className="footer-links"><a href="/#adopcja">Poznaj koty</a><a href="/#dom-tymczasowy">Zostań domem tymczasowym</a><a href="/#pomoc-rzeczowa">Lista potrzeb</a><a href="/#wolontariat">Dołącz do wolontariatu</a><a href="/#polityka-prywatnosci">Polityka prywatności</a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {s.name}</span><span>Uszy do góry. Łapki w dobrych rękach. <i className="fa-solid fa-heart"/></span></div></div></footer>;
+}
+
+function CatCard({ cat }: { cat: any }) {
+  const status = cat.status === "urgent" ? "urgent" : cat.status === "foster" ? "foster" : "";
+  return <article className={`cat-card ${status}`}><div className="cat-card-top"><span className={`status-badge ${status}`}>{cat.status === "urgent" ? "Pilnie do adopcji" : cat.status === "foster" ? "Szukam domu tymczasowego" : "Do adopcji"}</span></div><Link href={`/kot/${cat.id}`} aria-label={`Poznaj kota ${cat.name}`}><img className="cat-photo" src={cat.photo} alt={`Portret kota o imieniu ${cat.name}`} loading="lazy"/></Link><h3>{cat.name}</h3><p className="cat-intro">{cat.sexLabel} · {cat.ageLabel}</p><div className="cat-meta"><div className="meta-item"><span className="meta-label">FIV / FeLV</span><span className="meta-value">{cat.fivfelv}</span></div><div className="meta-item"><span className="meta-label">Towarzystwo</span><span className="meta-value">{cat.company}</span></div></div><div className="cat-card-actions"><Link className="button ghost small" href={`/kot/${cat.id}`}>Poznaj bliżej</Link></div></article>;
+}
+
+function PageHero({ eyebrow, title, intro }: { eyebrow?: string; title?: string; intro?: string }) {
+  return <section className="page-hero"><div className="container">{eyebrow && <div className="section-label">{eyebrow}</div>}{title && <h1>{title}</h1>}{intro && <p>{intro}</p>}</div></section>;
+}
+
+function ContentCards({ title, items, icon = "fa-circle-check" }: { title: string; items: string[]; icon?: string }) {
+  return <div className="content-card"><h3>{title}</h3><ul className="check-list">{items.map((item, i) => <li key={i}><i className={`fa-solid ${icon}`} aria-hidden="true"/><span>{item}</span></li>)}</ul></div>;
+}
+
+function Home() {
+  const c = CMS.pagesContent.home;
+  const urgent = CMS.cats.filter((cat: any) => cat.status === "urgent");
+  return <><section className="hero"><div className="container hero-grid"><div><span className="eyebrow">{c.eyebrow}</span><h1>{c.title}</h1><p className="hero-copy">{c.intro}</p><div className="hero-actions"><a href="#adopcja" className="button">Poznaj koty</a><a href="#pomoc-rzeczowa" className="button ghost">Pomóż po swojemu</a></div><div className="hero-trust"><span>{c.trustLine}</span></div></div><div className="hero-photo-wrap"><img className="hero-photo" src={CMS.cats[0].photo} alt={`Portret kota ${CMS.cats[0].name}`} /><div className="hero-sticker"><i className="fa-solid fa-heart"/><span>Adopcja zmienia<br/>dwie historie naraz</span></div></div></div></section><section className="section compact"><div className="container"><div className="section-head"><div><div className="section-label">Poznaj naszych podopiecznych</div><h2>{c.urgentTitle}</h2><p>{c.urgentIntro}</p></div><a href="#adopcja" className="text-link">Zobacz wszystkie koty →</a></div><div className="cards-grid">{urgent.map((cat: any) => <CatCard key={cat.id} cat={cat}/>)}</div></div></section><section className="section soft-section"><div className="container"><div className="split-card"><img className="split-photo" src={CMS.cats[5].photo} alt={`Portret kota ${CMS.cats[5].name}`} loading="lazy"/><div className="split-content"><div className="section-label">{c.supportEyebrow}</div><h2>{c.supportTitle}</h2><p>{c.supportIntro}</p><ul className="feature-list">{c.supportWays.map((way: string) => <li key={way}><i className="fa-solid fa-circle-check"/>{way}</li>)}</ul><a className="button amber" href="#pomoc-rzeczowa">{c.supportAction} →</a></div></div></div></section></>;
+}
+
+function Adoption() {
+  const [status, setStatus] = useState("all");
+  const [sex, setSex] = useState("all");
+  const [age, setAge] = useState("all");
+  const cats = useMemo(() => CMS.cats.filter((cat: any) => ["urgent", "adoption", "foster"].includes(cat.status) && (status === "all" || cat.status === status) && (sex === "all" || cat.sex === sex) && (age === "all" || cat.ageMonths !== null && (age === "under1" && cat.ageMonths < 12 || age === "1to3" && cat.ageMonths >= 12 && cat.ageMonths < 48 || age === "4to8" && cat.ageMonths >= 48 && cat.ageMonths < 108 || age === "over8" && cat.ageMonths >= 108))), [status, sex, age]);
+  const grouped = status === "all" ? [{ key: "urgent", title: "🚨 Do pilnej adopcji" }, { key: "adoption", title: "🐾 Do adopcji" }, { key: "foster", title: "🏡 Szukające domu tymczasowego (DT)" }] : [{ key: status, title: "" }];
+  return <><PageHero {...CMS.pagesContent.cats}/><section className="section compact"><div className="container"><div className="filter-panel"><label className="filter-control">Status<select value={status} onChange={e => setStatus(e.target.value)}><option value="all">Wszystkie</option><option value="urgent">Do pilnej adopcji</option><option value="adoption">Do adopcji</option><option value="foster">Szukające DT</option></select></label><label className="filter-control">Płeć<select value={sex} onChange={e => setSex(e.target.value)}><option value="all">Wszystkie</option><option value="Kocur">Kocur ♂️</option><option value="Kotka">Kotka ♀️</option></select></label><label className="filter-control">Wiek<select value={age} onChange={e => setAge(e.target.value)}><option value="all">Wszystkie</option><option value="under1">Poniżej 1 roku</option><option value="1to3">1–3 lata</option><option value="4to8">4–8 lat</option><option value="over8">Powyżej 8 lat</option></select></label></div>{cats.length ? grouped.map(group => { const entries = cats.filter((cat: any) => cat.status === group.key); return entries.length ? <section className="cat-group" key={group.key}>{group.title && <h2 className="group-heading">{group.title}</h2>}<div className="cards-grid">{entries.map((cat: any) => <CatCard key={cat.id} cat={cat}/>)}</div></section> : null; }) : <div className="empty-state">Nie znaleźliśmy kota dla tych filtrów. Uzupełnimy dane profili i zapraszamy do ponownego sprawdzenia.</div>}</div></section></>;
+}
+
+function NeedCards() {
+  const c = CMS.pagesContent.physical;
+  const [message, setMessage] = useState("");
+  const copy = async (value: string) => { try { await navigator.clipboard.writeText(value); setMessage("Skopiowano dane paczkomatu."); } catch { setMessage("Nie udało się skopiować. Zaznacz i skopiuj dane ręcznie."); } window.setTimeout(() => setMessage(""), 3000); };
+  return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="needs-heading"><div className="section-label">Lista potrzeb</div><h2>Co przyda się w kociarni?</h2><p>Przykłady rzeczy, których używamy na co dzień. Bieżące potrzeby warto potwierdzić w wiadomości na Facebooku lub Instagramie.</p></div><div className="need-grid">{c.needs.map((need: any) => <article className="need-card" key={need.name}><div className="need-visual"><img src={need.image} alt={need.alt} loading="lazy"/></div><div className="need-card-content"><h3>{need.name}</h3><p>{need.note}</p><ul className="need-examples">{need.examples.map((item: string) => <li key={item}><i className="fa-solid fa-star"/>{item}</li>)}</ul></div></article>)}</div><div className="drop-box"><div className="section-label">Pudełko pełne dobra</div><h2>Gdzie wysłać paczkę?</h2>{CMS.siteSettings.dropPoints.map((drop: any) => <div className="drop-row" key={drop.name}><div><strong>{drop.name}</strong><span>{drop.address}</span></div><button className="button ghost small" onClick={() => copy(`${drop.name}: ${drop.address}`)}>Kopiuj dane</button></div>)}<p>{c.courierNote}</p>{message && <p role="status">{message}</p>}</div></div></section></>;
+}
+
+function CatsInNeed() {
+  const cats = CMS.cats.filter((cat: any) => cat.seasonal && ["urgent", "adoption", "foster"].includes(cat.status));
+  return <><PageHero {...CMS.pagesContent.santa}/><section className="section compact"><div className="container cards-grid">{cats.map((cat: any) => <article className="cat-card" key={cat.id}><Link href={`/kot/${cat.id}`}><img className="cat-photo" src={cat.photo} alt={`Portret kota ${cat.name}`} loading="lazy"/></Link><h3>{cat.name}</h3><div className="drop-box"><h4>Lista potrzeb</h4><ul className="check-list">{(cat.wishes || []).map((wish: string, i: number) => <li key={i}><i className="fa-solid fa-star"/>{wish}</li>)}</ul></div><Link className="button" href={`/kot/${cat.id}`}>Poznaj potrzeby kota</Link></article>)}</div></section></>;
+}
+
+function Memory({ status }: { status: "adopted" | "rainbow" }) {
+  const cats = CMS.cats.filter((cat: any) => cat.status === status);
+  const c = CMS.pagesContent[status];
+  return <><PageHero eyebrow={status === "rainbow" ? c.eyebrow : undefined} intro={c.intro}/><section className="section compact"><div className="container"><div className="rainbow-grid">{cats.map((cat: any) => <article className="memory-cat" key={cat.id}><img src={cat.photo} alt={`Portret kota o imieniu ${cat.name}`} loading="lazy"/><h3>{cat.name}</h3></article>)}</div></div></section></>;
+}
+
+function Bazaar() {
+  const c = CMS.pagesContent.bazaar;
+  const state = c.statusDetails[c.status] || c.statusDetails["to-complete"];
+  return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="bazaar-status" data-status={c.status}><span className="bazaar-status-icon" aria-hidden="true">{c.status === "live" ? "🔔" : c.status === "collecting" ? "📦" : "🐾"}</span><div><h2>{state.title}</h2><p>{state.text}</p><div className="bazaar-link">{external(CMS.siteSettings.links.bazaar, "Obserwuj naszą grupę na Facebooku", "button small")}</div></div></div><div className="content-card bazaar-explainer"><h3>Jak działa bazarek?</h3><p>{c.intro}</p></div></div></section></>;
+}
+
+function Fundraisers() {
+  const c = CMS.pagesContent.finance;
+  const [copied, setCopied] = useState(false);
+  return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="fundraiser-grid">{c.fundraisers.map((campaign: any) => <article className="fundraiser-widget-card" key={campaign.title}><div className="fundraiser-widget-top"><span className="fundraiser-category">{campaign.category}</span><span className="widget-source">Aktualne dane</span></div><iframe className="fundraiser-widget" src={campaign.widgetUrl} width="430" height="500" scrolling="no" title={`${campaign.title} — widżet zbiórki Pomagam.pl`} loading="lazy"/><div className="fundraiser-widget-foot"><span>Widżet Pomagam.pl</span>{external(CMS.siteSettings.links[campaign.linkKey], "Otwórz zbiórkę ↗", "text-link")}</div></article>)}</div><p className="fundraiser-note">{c.manualUpdateNote}</p><div className="content-card transfer-card"><h2>Przelew bezpośredni</h2><p>{c.bankTransfer.title}</p><div className="drop-row"><div><strong>Numer konta</strong><span>{c.bankTransfer.account}</span></div><button className="button ghost small" onClick={async () => { try { await navigator.clipboard.writeText(c.bankTransfer.account); setCopied(true); window.setTimeout(() => setCopied(false), 2200); } catch { setCopied(false); } }}>Kopiuj numer</button></div>{copied && <p role="status">Skopiowano numer konta.</p>}</div></div></section></>;
+}
+
+function Tax() {
+  const c = CMS.pagesContent.tax;
+  const [copied, setCopied] = useState("");
+  const copy = async (key: string, value: string) => { try { await navigator.clipboard.writeText(value); setCopied(key); window.setTimeout(() => setCopied(""), 2200); } catch { setCopied("error"); } };
+  return <><PageHero {...c}/><section className="section compact"><div className="container tax-cards"><article className="content-card"><h2>Jak przekazać 1,5%?</h2><p>W swoim zeznaniu PIT wybierz przekazanie 1,5% podatku. Wpisz KRS Fundacji Studenckiej Młodzi-Młodym oraz cel szczegółowy Kociamberków, żeby środki zostały przypisane naszej organizacji.</p></article><article className="content-card"><h2>Dlaczego przez Młodzi-Młodym?</h2><p>{c.whyText}</p><div className="drop-row"><div><strong>KRS</strong><span>{c.krs}</span></div><button className="button ghost small" onClick={() => copy("krs", c.krs)}>Kopiuj</button></div><div className="drop-row"><div><strong>Cel szczegółowy</strong><span>{c.goal} {c.goalCode}</span></div><button className="button ghost small" onClick={() => copy("goal", `${c.goal} ${c.goalCode}`)}>Kopiuj</button></div>{external(CMS.siteSettings.links.taxInfo, "Strona Fundacji Młodzi-Młodym ↗", "text-link")}{copied && <p role="status">{copied === "error" ? "Nie udało się skopiować." : "Skopiowano."}</p>}</article><article className="content-card"><h2>Na co przeznaczamy środki?</h2><p>do uzupełnienia</p></article></div></section></>;
+}
+
+function TextPage({ route }: { route: string }) {
+  const c = CMS.pagesContent[route === "dom-staly" ? "adoption" : route === "dom-tymczasowy" ? "foster" : route === "wolontariat" ? "volunteer" : "contact"];
+  if (route === "dom-staly") return <><PageHero {...c}/><section className="section compact"><div className="container"><ContentCards title="Jak wygląda adopcja?" items={c.steps}/><div className="content-columns"><ContentCards title="Dobre przygotowanie" items={c.requirements}/><div className="content-card"><h3>Masz pytania?</h3><p>Napisz do nas na Instagramie lub Facebooku. Opowiemy o kotach i wspólnie ustalimy kolejny krok.</p><SocialLinks/></div></div></div></section></>;
+  if (route === "dom-tymczasowy") return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="content-columns"><ContentCards title="Co zapewnia fundacja?" items={c.provides}/><ContentCards title="Czego potrzebuje kot?" items={c.caregiver}/></div><div className="content-card"><h3>Zasady domu tymczasowego</h3><p>Warunki i czas opieki ustalamy indywidualnie podczas rozmowy z wolontariuszkami. Krótkie pobyty są możliwe tylko wtedy, gdy informujemy o tym w ogłoszeniu.</p><SocialLinks/></div></div></section></>;
+  if (route === "wolontariat") return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="volunteer-grid">{c.roles.map((role: any) => <article className="volunteer-card" key={role.title}><h3>{role.title}</h3><p>{role.text}</p></article>)}</div><div className="quiz-banner volunteer-join"><h2>Dołącz do kociej ekipy!</h2><SocialLinks/></div></div></section></>;
+  return <><PageHero {...c}/><section className="section compact"><div className="container contact-grid"><div className="content-card"><h3>Napisz do nas</h3><p>Najłatwiej skontaktujesz się z nami przez wiadomość na Instagramie lub Facebooku. Odpowiemy, kiedy skończymy miziać kotki.</p><SocialLinks/></div><div className="content-card"><h3>Dane stowarzyszenia</h3><p>NIP: {CMS.siteSettings.nip}</p><p>REGON: {CMS.siteSettings.regon}</p></div></div></section></>;
+}
+
+function SimpleSupport({ route }: { route: string }) {
+  const c = route === "ocalone-lapki" ? CMS.pagesContent.paws : route === "wsparcie-finansowe" ? CMS.pagesContent.finance : CMS.pagesContent.tax;
+  if (route === "wsparcie-finansowe") return <Fundraisers/>;
+  if (route === "podatek") return <Tax/>;
+  if (route === "bazarek") return <Bazaar/>;
+  return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="content-card"><h2>{c.processTitle}</h2><ol className="step-list">{c.process.map((step: string) => <li key={step}>{step}</li>)}</ol>{external(CMS.siteSettings.links.rescuedPaws, "Przejdź do Ocalonych Łapek ↗")}</div></div></section></>;
+}
+
+const pageLabels: Record<string,string> = { "dom-staly":"Dom stały", "dom-tymczasowy":"Dom tymczasowy", "pomoc-rzeczowa":"Pomoc rzeczowa", "ocalone-lapki":"Ocalone Łapki", bazarek:"Bazarek", "wsparcie-finansowe":"Wsparcie finansowe", podatek:"1,5% podatku", wolontariat:"Wolontariat", kontakt:"Kontakt", "koci-mikolaj":"Koty w potrzebie", adoptowane:"Adoptowane", "teczowy-most":"Za Tęczowym Mostem", adopcja:"Do adopcji" };
+
+export default function SiteApp() {
+  const [route, setRoute] = useState("start");
+  const [cookieVisible, setCookieVisible] = useState(false);
+  useEffect(() => {
+    const sync = () => setRoute((location.hash || "#start").slice(1));
+    sync();
+    window.addEventListener("hashchange", sync);
+    try { setCookieVisible(localStorage.getItem("kociamberkiCookiesAccepted") !== "yes"); } catch { setCookieVisible(true); }
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  let content;
+  if (route === "start") content = <Home/>;
+  else if (route === "adopcja") content = <Adoption/>;
+  else if (route === "koci-mikolaj") content = <CatsInNeed/>;
+  else if (route === "adoptowane") content = <Memory status="adopted"/>;
+  else if (route === "teczowy-most") content = <Memory status="rainbow"/>;
+  else if (route === "pomoc-rzeczowa") content = <NeedCards/>;
+  else if (["dom-staly", "dom-tymczasowy", "wolontariat", "kontakt"].includes(route)) content = <TextPage route={route}/>;
+  else if (["ocalone-lapki", "wsparcie-finansowe", "podatek", "bazarek"].includes(route)) content = <SimpleSupport route={route}/>;
+  else if (route === "polityka-prywatnosci") content = <PageHero {...CMS.pagesContent.privacy}/>;
+  else content = <Home/>;
+  return <><Header/><main id="app" tabIndex={-1}>{content}</main><Footer/>{cookieVisible && <aside className="cookie-banner" aria-label="Informacja o cookies"><p>Używamy wyłącznie niezbędnych danych przeglądarki. <a href="/#polityka-prywatnosci">Polityka prywatności</a></p><button className="button small" onClick={() => { localStorage.setItem("kociamberkiCookiesAccepted", "yes"); setCookieVisible(false); }}>Rozumiem</button></aside>}</>;
+}
