@@ -2,6 +2,7 @@ const KOCIAMBERKI_CMS = {
   siteSettings: {
     name: "Stowarzyszenie Kociamberki – Mrucząca Przystań",
     shortName: "Kociamberki",
+    city: "Poznań",
     tagline: "Dajemy kotom czas, troskę i dobry adres.",
     instagramHandle: "@kociambry_poznan",
     nip: "9721367876",
@@ -115,7 +116,7 @@ const KOCIAMBERKI_CMS = {
       title: "",
       intro: "",
       needs: [
-        { name: "Karma mokra wysokomięsna", note: "", image: "/assets/needs/wet-food.svg", alt: "Ilustracja puszki mokrej karmy dla kota", examples: ["MACs, Mjamjam, Animonda, Smilla, Wild freedom, Dolina Noteci, John dog, Pan Mięsko, GranataPet, Wiejska zagroda, Purizon, Animal Island"] },
+        { name: "Karma mokra wysokomięsna", note: "", image: "/assets/needs/wet-food.svg", alt: "Ilustracja puszki mokrej karmy dla kota", examples: ["MACs", "Mjamjam", "Animonda", "Smilla", "Wild freedom", "Dolina Noteci", "John dog", "Pan Mięsko", "GranataPet", "Wiejska zagroda", "Purizon", "Animal Island"] },
         { name: "Środki czystości", note: "", image: "/assets/needs/cleaning.svg", alt: "Ilustracja środków czystości", examples: ["Rękawiczki jednorazowe", "Płyny do podłóg i powierzchni", "Środki do dezynfekcji rąk i powierzchni", "Ręczniki papierowe", "Gąbki i płyn do mycia naczyń", "Płyn do prania i płukania", "Virkon", "Worki na śmieci (wszystkie rozmiary i ilości)"] },
         { name: "Żwirek", note: "W kociarni najbardziej sprawdza nam się żwirek roślinny Cats Best Original (z czerwoną etykietką) oraz żwirek bentonitowy Benek.", image: "/assets/needs/litter.svg", alt: "Ilustracja worka żwirku dla kota", examples: [] },
         { name: "Smaczki i sosiki", note: "Jeśli chcesz dorzucić do paczki coś ekstra dla naszych cudaków - SMACZKI. Bardzo pomagają w oswajaniu nieufnych kotów. Z kolei do leków często używamy przysmaków w formie sosików.", image: "/assets/needs/treats.svg", alt: "Ilustracja smaczków dla kota", examples: [] }
@@ -133,7 +134,11 @@ const KOCIAMBERKI_CMS = {
         "Wpłata jest obsługiwana przez platformę Ocalone Łapki.",
         "Wybrane produkty trafiają do podopiecznych, a koszt wysyłki pokrywa platforma."
       ],
-      packages: []
+      packages: [
+        { name: "Pakiet Mini", price: "49,99 zł" },
+        { name: "Pakiet Standard", price: "99,99 zł" },
+        { name: "Pakiet Maxi", price: "149,99 zł" }
+      ]
     },
     bazaar: {
       eyebrow: "Bazarek",
@@ -164,6 +169,18 @@ const KOCIAMBERKI_CMS = {
           donors: null,
           updatedAt: "",
           linkKey: "mainFundraiser"
+        },
+        {
+          title: "Bieżąca zbiórka Kociamberków",
+          category: "Aktualny cel",
+          description: "Ta zbiórka wspiera aktualny cel dziewczyn. Szczegóły, postęp i sposób wykorzystania wpłat sprawdzisz bezpośrednio na stronie kampanii.",
+          widgetUrl: "https://pomagam.pl/gwmwhm/widget/large",
+          image: "https://static.pomagam.pl/media/project_photos/cache/F0zRL5DD0_kU.jpg",
+          raised: null,
+          target: null,
+          donors: null,
+          updatedAt: "",
+          linkKey: "currentFundraiser"
         },
         {
           title: "Bieżąca zbiórka Kociamberków",
@@ -207,7 +224,7 @@ const KOCIAMBERKI_CMS = {
   var root = KOCIAMBERKI_CMS;
   root.cats.forEach(function (cat) {
     cat.photo = "/assets/cat-photo-placeholder.svg";
-    cat.photos = [cat.photo];
+    cat.photos = [cat.photo, cat.photo];
     cat.sexLabel = cat.sexLabel || "Lorem ipsum";
     cat.ageLabel = cat.ageLabel || "Lorem ipsum";
     cat.fivfelv = cat.fivfelv || "Lorem ipsum";
