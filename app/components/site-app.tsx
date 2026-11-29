@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import CMS from "../../data/cms-data.mjs";
+import CMS_SOURCE from "../../data/cms-data.mjs";
+import { normalizePolishTypography } from "../../lib/typography";
 import { sitePath } from "../../lib/site-paths";
 
+const CMS = normalizePolishTypography(CMS_SOURCE);
 const social = CMS.siteSettings.socialLinks;
 const external = (href: string, label: string, className = "button") => <a className={className} href={href} target="_blank" rel="noreferrer">{label}</a>;
 
-function SocialLinks() {
-  return <div className="social-row">{social.map((item: any) => <a className={`social-chip social-${item.label.toLowerCase()}`} key={item.label} href={item.url} target="_blank" rel="noreferrer"><i className={`fa-brands ${item.label === "Instagram" ? "fa-instagram" : "fa-facebook-f"}`} aria-hidden="true"/><span>{item.label}</span></a>)}</div>;
+function SocialLinks({ includeEmail = false }: { includeEmail?: boolean } = {}) {
+  return <div className="social-row">{social.map((item: any) => <a className={`social-chip social-${item.label.toLowerCase()}`} key={item.label} href={item.url} target="_blank" rel="noreferrer"><i className={`fa-brands ${item.label === "Instagram" ? "fa-instagram" : "fa-facebook-f"}`} aria-hidden="true"/><span>{item.label}</span></a>)}{includeEmail && <a className="social-chip social-mail" href="mailto:kociambrypoznan1@gmail.com"><i className="fa-solid fa-envelope" aria-hidden="true"/><span>Napisz e-mail</span></a>}</div>;
 }
 
 export function Header() {
@@ -117,7 +119,7 @@ function TextPage({ route }: { route: string }) {
   if (route === "dom-staly") return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="content-card adoption-process"><h2>Jak wygląda adopcja?</h2>{c.steps.map((step: string) => <p key={step}>{step}</p>)}</div><div className="content-columns"><ContentCards title="Warunki adopcji" items={c.requirements}/><div className="content-card"><h3>Jesteśmy z Tobą na każdym etapie</h3><p>Na każdym etapie tego procesu jesteśmy dostępne, by zapewnić wsparcie, również po adopcji kota. Zależy nam na tym, aby ta ogromna zmiana przeszła możliwie najbardziej gładko dla nas wszystkich.</p><p>Napisz do nas na <a href={social[0].url} target="_blank" rel="noreferrer">Instagramie</a>, <a href={social[1].url} target="_blank" rel="noreferrer">Facebooku</a> lub maila na adres <a href="mailto:kociambrypoznan1@gmail.com">kociambrypoznan1@gmail.com</a></p></div></div></div></section></>;
   if (route === "dom-tymczasowy") return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="content-card"><h2>Szukamy domów tymczasowych dla:</h2><ul className="check-list">{c.lookingFor.map((item: string) => <li key={item}><i className="fa-solid fa-circle-check"/>{item}</li>)}</ul><p>{c.procedure}</p></div><div className="content-columns"><ContentCards title="Co zapewnia stowarzyszenie?" items={c.provides}/><div className="content-card"><h3>Ważne!</h3><p>{c.important}</p></div></div></div></section></>;
   if (route === "wolontariat") return <><PageHero {...c}/><section className="section compact"><div className="container"><div className="volunteer-list">{c.roles.map((role: any) => <article className="volunteer-card" key={role.title}><h3>{role.title}</h3><p>{role.text}</p></article>)}</div><p className="volunteer-extra">Może masz inne pomysły, jak nas wspomóc? Napisz do nas i chętnie to obgadamy. Każde wsparcie ma znaczenie.</p><div className="quiz-banner volunteer-join"><h2>Dołącz do kociej ekipy</h2><a className="button" href={sitePath("/#kontakt")}>Napisz do nas</a></div></div></section></>;
-  return <section id="kontakt" className="section compact"><div className="container contact-grid"><div className="content-card"><h3>Napisz do nas</h3><p><a href="mailto:kociambrypoznan1@gmail.com">kociambrypoznan1@gmail.com</a></p><a className="button ghost small mail-button" href="mailto:kociambrypoznan1@gmail.com">Napisz e-mail</a><p>Najłatwiej skontaktujesz się z nami przez wiadomość na Instagramie lub Facebooku. Odpowiemy, kiedy skończymy miziać kotki.</p><SocialLinks/></div><div className="content-card"><h3>Dane stowarzyszenia</h3><p>{CMS.siteSettings.city}</p><p>NIP: {CMS.siteSettings.nip}</p><p>REGON: {CMS.siteSettings.regon}</p></div></div></section>;
+  return <section id="kontakt" className="section compact"><div className="container contact-grid"><div className="content-card"><h3>Napisz do nas</h3><p>Najłatwiej skontaktujesz się z nami przez wiadomość na Instagramie lub Facebooku. Odpowiemy, kiedy skończymy miziać kotki.</p><SocialLinks includeEmail/></div><div className="content-card"><h3>Dane stowarzyszenia</h3><p>NIP: {CMS.siteSettings.nip}</p><p>REGON: {CMS.siteSettings.regon}</p></div></div></section>;
 }
 
 function SimpleSupport({ route }: { route: string }) {
@@ -132,7 +134,7 @@ export default function SiteApp() {
   const [route, setRoute] = useState("start");
   const [cookieVisible, setCookieVisible] = useState(false);
   useEffect(() => {
-    const sync = () => setRoute((location.hash || "#start").slice(1));
+    const sync = () => { setRoute((location.hash || "#start").slice(1)); window.scrollTo(0, 0); };
     sync();
     window.addEventListener("hashchange", sync);
     try { setCookieVisible(localStorage.getItem("kociamberkiCookiesAccepted") !== "yes"); } catch { setCookieVisible(true); }

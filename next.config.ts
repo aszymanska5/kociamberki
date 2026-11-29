@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   output: githubPages ? "export" : undefined,
   basePath: githubPages ? "/kociamberki" : undefined,
   trailingSlash: githubPages,
-  distDir: githubPages ? ".next-pages-build" : undefined,
+  distDir: githubPages ? process.env.NEXT_BUILD_DIR || ".next-pages-build" : undefined,
   images: {
     unoptimized: githubPages,
     remotePatterns: [
