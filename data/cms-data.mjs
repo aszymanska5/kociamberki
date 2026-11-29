@@ -41,11 +41,14 @@ const KOCIAMBERKI_CMS = {
     { id: "balbina", name: "Balbina", status: "adoption", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/balbina.webp", photos: ['/assets/cats/balbina.webp'], description: "" },
     { id: "mirka", name: "Mirka", status: "urgent", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/mirka1.webp", photos: ['/assets/cats/mirka1.webp', '/assets/cats/mirka2.webp'], description: "" },
     { id: "jazz", name: "Jazz", status: "urgent", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/jazz.webp", photos: ['/assets/cats/jazz.webp'], description: "" },
-    { id: "rudek", name: "Rudek", status: "foster", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/rudek.webp", photos: ['/assets/cats/rudek.webp'], description: "" }
+    { id: "rudek", name: "Rudek", status: "foster", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/rudek.webp", photos: ['/assets/cats/rudek.webp'], description: "" },
+    { id: "love", name: "Love", status: "rainbow", ageMonths: null, sex: "", sexLabel: "", ageLabel: "", fivfelv: "", company: "", photo: "/assets/cats/love.webp", photos: ['/assets/cats/love.webp'], description: "" },
+    { id: "julek", name: "Julek", status: "rainbow", ageMonths: null, sex: "", sexLabel: "", ageLabel: "", fivfelv: "", company: "", photo: "/assets/cats/julek.webp", photos: ['/assets/cats/julek.webp'], description: "" },
+    { id: "morela", name: "Morela", status: "rainbow", ageMonths: null, sex: "", sexLabel: "", ageLabel: "", fivfelv: "", company: "", photo: "/assets/cats/morela.webp", photos: ['/assets/cats/morela.webp'], description: "" }
   ],
   pagesContent: {
     home: {
-      eyebrow: "Poznań · Mrucząca Przystań",
+      eyebrow: "O NAS",
       title: "",
       intro: "Mrucząca Przystań to miejsce tymczasowe dla wielu bezdomnych kotów. Zaledwie przystanek, żeby stanąć porządnie na cztery łapy i pełni sił wyruszyć w świat do swojego własnego domu. Trafiają do nas koty chore, kociaki, seniorzy, koty dorosłe. Kastrujemy, leczymy, adoptujemy koty oraz pomagamy w terenie, wspierając kocich karmicieli. Czasem odchowujemy maluchy, a czasem trzymamy naszych podopiecznych za łapkę do samego końca. Pod stałą opieką mamy około 50 kotów rozmieszczonych w kociarniach i domach tymczasowych.",
       trustLine: "",
@@ -58,8 +61,7 @@ const KOCIAMBERKI_CMS = {
       urgentIntro: "Poznaj kotki, które pilnie poszukują domu",
     },
     cats: {
-      eyebrow: "Nasi podopieczni",
-      eyebrow: "",
+      eyebrow: "Do adopcji",
       title: "",
       intro: "Każdy z naszych kotów marzy o jednym – własnym, kochającym domu. Poznaj naszych podopiecznych, zakochaj się i podaruj szansę na szczęśliwe życie"
     },
@@ -69,13 +71,12 @@ const KOCIAMBERKI_CMS = {
       intro: "Niektóre z naszych kotów wymagają szczególnej opieki. Możesz pomóc nam spełnić ich potrzeby zostając Kocim Patronem. Wspólnymi siłami możemy zapewnić tym wyjątkowym kotom komfort nawet w kociarni."
     },
     adopted: {
-      eyebrow: "Dobre wieści",
+      eyebrow: "Adoptowane",
       title: "",
       intro: "Te koty są już w swoich domach. Dziękujemy, że kibicowaliście im w drodze do szczęśliwego zakończenia."
     },
     rainbow: {
-      eyebrow: "Zawsze w naszych sercach",
-      eyebrow: "",
+      eyebrow: "Za Tęczowym Mostem",
       title: "",
       intro: "Choć dziś nie ma ich już z nami, wciąż są częścią naszej historii. Pamiętamy o kotach, które odeszły za Tęczowy Most i na zawsze zostawiły ślad w naszych sercach"
     },
@@ -225,8 +226,6 @@ const KOCIAMBERKI_CMS = {
 (function applyPreviewCatProfiles() {
   var root = KOCIAMBERKI_CMS;
   root.cats.forEach(function (cat) {
-    cat.photo = "/assets/cat-photo-placeholder.svg";
-    cat.photos = [cat.photo, cat.photo];
     cat.sexLabel = cat.sexLabel || "Lorem ipsum";
     cat.ageLabel = cat.ageLabel || "Lorem ipsum";
     cat.fivfelv = cat.fivfelv || "Lorem ipsum";
