@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteApp from "./components/site-app";
+import { getSiteContent } from "../lib/sanity-content";
 
 export const metadata: Metadata = {
   title: "Kociamberki – Mrucząca Przystań",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   }
 };
 
-export default function HomePage() {
-  return <SiteApp/>;
+export default async function HomePage() {
+  const cmsData = await getSiteContent();
+  return <SiteApp cmsData={cmsData}/>;
 }

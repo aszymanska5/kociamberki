@@ -2,7 +2,15 @@ node_modules/
 .next/
 out/
 .vercel/
+.env
+.env.*
+!.env.example
+sanity/.env*
+!sanity/.env.example
 *.tsbuildinfo
 next-env.d.ts
 .next-pages-build/
 .next-pages-validation/
+.next-cms-build/
+.next-cms-check-20261129/
+.next-vercel-check-20261129/

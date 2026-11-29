@@ -1,6 +1,6 @@
 # Kociamberki — Mrucząca Przystań
 
-Serwis działa na Next.js App Router i jest przygotowany do wdrożenia na Vercel. Treści są wydzielone od komponentów, aby można je było później przenieść do panelu administracyjnego.
+Serwis działa na Next.js App Router. Vercel jest hostingiem produkcyjnym, a osadzone Sanity Studio jest dostępne pod `/panel`. Publiczna strona pobiera opublikowane treści z Sanity, a przy braku połączenia korzysta z lokalnych danych zapasowych.
 
 ## Uruchomienie
 
@@ -13,8 +13,8 @@ Otwórz `http://localhost:3000`.
 
 ## Edycja treści i zdjęć
 
-Przykładowe treści oraz ustawienia znajdują się w `data/cms-data.mjs`. Profile kotów mają obecnie uzupełnione imiona i statusy, a pozostałe dane są oznaczone jako `Lorem ipsum` lub `do uzupełnienia`. Filtry wieku i płci zaczną zwracać wyniki po wpisaniu tych pól w rekordach kotów. Zdjęcia profilowe są zaślepkami w `public/assets/cat-photo-placeholder.svg`. Grafikę dla pustego opisu kota można podmienić w `public/assets/description-placeholder.jpg`.
+Panel CMS i jego konfiguracja są opisane w [sanity/README.md](sanity/README.md). Projekt Sanity używa ID `jse6ou94` i datasetu `production`. Przy uruchomieniu lokalnym Studio otwórz pod `http://localhost:3000/panel`. Import profili i treści wykonują skrypty przygotowujące szkice; przed publikacją należy sprawdzić je w Studio.
 
 ## Wdrożenie
 
-Repozytorium można podłączyć do Vercel. Vercel rozpozna aplikację Next.js i uruchomi skrypt `build`. Panel administracyjny nie jest częścią tej iteracji; struktura danych i routy profili są wydzielone z myślą o późniejszym podłączeniu CMS.
+Vercel uruchamia aplikację Next.js skryptem `build`. Zmiany treści publikowane w Sanity nie wymagają ponownego wdrożenia kodu. GitHub Pages pozostaje wariantem statycznym i nie odświeża się dynamicznie z CMS.

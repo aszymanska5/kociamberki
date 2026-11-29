@@ -93,7 +93,7 @@
     .cat-profile-facts .meta-value{font-size:12px}
     .cat-profile-description{margin-top:20px;padding:18px 5px 2px;border-top:1px solid #eee9e3}
     .cat-profile-description h2{margin:0 0 7px;text-align:center;font-size:19px;letter-spacing:-.03em}
-    .cat-profile-description p{margin:0;color:#626a66;font-size:13px;line-height:1.75;text-align:center}
+    .cat-profile-description p{margin:0;color:#626a66;font-size:13px;line-height:1.75;text-align:center;white-space:pre-line}
     .cat-profile-cta{justify-content:center;margin-top:18px}
     .cat-profile-cta .button{min-width:210px}
     .cat-profile-sleepy{margin-top:18px}
