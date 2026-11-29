@@ -159,3 +159,20 @@
 .cat-card.adoption{background:#fff8ef;border-color:#f2e0cc}
 
 @media(max-width:620px){.split-card{grid-template-columns:minmax(0,1fr);border-radius:24px}.split-photo{height:220px;min-height:0}.split-content{padding:24px 21px}.split-content h2{font-size:clamp(26px,8vw,34px);line-height:1.08}.feature-list{gap:10px;margin:16px 0}.split-content>.button{width:100%;justify-content:center}}
+
+@media(max-width:620px){
+  .hero{padding:24px 0 30px;background-image:linear-gradient(180deg,#faf8f51f 0%,#faf8f51f 24%,#faf8f5f2 56%,#faf8f5 82%),var(--hero-image);background-position:center;background-size:cover;background-attachment:fixed}
+  .hero:before{display:none}
+  .hero-grid{display:block}
+  .hero-grid>div:first-child{padding:clamp(150px,34vh,230px) 18px 18px}
+  .hero-photo-wrap{display:none}
+  .hero+.section.compact{padding-top:44px}
+  .split-content h2{font-size:clamp(25px,7.2vw,31px)}
+  .cat-profile-info h1{margin-bottom:14px}
+  .volunteer-join .button{align-self:center;background:var(--amber);color:#38281b}
+}
+
+@media(max-width:620px) and (prefers-reduced-motion:reduce){.hero{background-attachment:scroll}}
+.volunteer-join .button{background:var(--amber);color:#38281b}
+.filter-reset:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:620px){.filter-reset{align-self:flex-start;margin-left:0}}

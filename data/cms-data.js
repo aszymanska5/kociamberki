@@ -9,7 +9,7 @@ window.KOCIAMBERKI_CMS = {
     regon: "542315965",
     socialLinks: [
       { label: "Instagram", handle: "@kociambry_poznan", url: "https://www.instagram.com/kociambry_poznan/" },
-      { label: "Facebook", handle: "Grupa Kociamberkowy Bazarek", url: "https://www.facebook.com/groups/869517238772503" }
+      { label: "Facebook", handle: "Kociamberki – Mrucząca Przystań", url: "https://www.facebook.com/p/Kociamberki-Mrucz%C4%85ca-Przysta%C5%84-61566987350969/" }
     ],
     dropPoints: [
       { name: "Paczkomat InPost", address: "ul. Sarmacka 7, Poznań", detail: "" },
