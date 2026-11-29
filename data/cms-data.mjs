@@ -43,26 +43,27 @@ const KOCIAMBERKI_CMS = {
   pagesContent: {
     home: {
       eyebrow: "Poznań · Mrucząca Przystań",
-      title: "Mrucząca Przystań",
-      intro: "Mrucząca Przystań to miejsce tymczasowe dla wielu bezdomnych kotów. Zaledwie przystanek, żeby stanąć porządnie na cztery łapy i pełni sił wyruszyć w świat do swojego własnego domu. Trafiają do nas koty chore, kociaki, seniorzy i koty dorosłe. Kastrujemy, leczymy, adoptujemy koty oraz pomagamy w terenie, wspierając kocich karmicieli. Czasem odchowujemy maluchy, a czasem trzymamy naszych podopiecznych za łapkę do samego końca. Pod stałą opieką mamy około 50 kotów rozmieszczonych w kociarniach i domach tymczasowych.",
-      trustLine: "Pomagamy kotom bezdomnym, zmieniając ich życia na lepsze. Bo bezdomne nie znaczy niekochane.",
-      supportEyebrow: "Pomoc ma wiele imion",
-      supportTitle: "Nie możesz adoptować? Nadal możesz zmienić koci dzień.",
+      title: "",
+      intro: "Mrucząca Przystań to miejsce tymczasowe dla wielu bezdomnych kotów. Zaledwie przystanek, żeby stanąć porządnie na cztery łapy i pełni sił wyruszyć w świat do swojego własnego domu. Trafiają do nas koty chore, kociaki, seniorzy, koty dorosłe. Kastrujemy, leczymy, adoptujemy koty oraz pomagamy w terenie, wspierając kocich karmicieli. Czasem odchowujemy maluchy, a czasem trzymamy naszych podopiecznych za łapkę do samego końca. Pod stałą opieką mamy około 50 kotów rozmieszczonych w kociarniach i domach tymczasowych.",
+      trustLine: "",
+      supportEyebrow: "",
+      supportTitle: "Nie możesz adoptować kota? Pamiętaj, że pomoc ma wiele form! ❤️",
       supportIntro: "",
       supportWays: ["Podaruj potrzebne rzeczy z aktualnej listy", "Dołącz do zespołu wolontariuszy", "Pomóż w transporcie", "Zostań domem tymczasowym"],
       supportAction: "Zobacz sposoby pomocy",
-      urgentTitle: "Poznaj pilnych kociamberków",
-      urgentIntro: "Każdy z nich zasługuje na spokojny początek. Może właśnie u Ciebie?",
+      urgentTitle: "",
+      urgentIntro: "Poznaj kotki, które pilnie poszukują domu",
     },
     cats: {
       eyebrow: "Nasi podopieczni",
-      title: "Każdy z naszych kotów marzy o jednym – własnym, kochającym domu.",
-      intro: "Poznaj naszych podopiecznych, zakochaj się i podaruj szansę na szczęśliwe życie."
+      eyebrow: "",
+      title: "",
+      intro: "Każdy z naszych kotów marzy o jednym – własnym, kochającym domu. Poznaj naszych podopiecznych, zakochaj się i podaruj szansę na szczęśliwe życie"
     },
     santa: {
       eyebrow: "Koty w potrzebie",
-      title: "Zostań patronem",
-      intro: "Niektóre z naszych kotów wymagają szczególnej opieki. Możesz pomóc nam spełnić ich potrzeby, zostając Kocim Patronem. Wspólnymi siłami możemy zapewnić tym wyjątkowym kotom komfort nawet w kociarni."
+      title: "",
+      intro: "Niektóre z naszych kotów wymagają szczególnej opieki. Możesz pomóc nam spełnić ich potrzeby zostając Kocim Patronem. Wspólnymi siłami możemy zapewnić tym wyjątkowym kotom komfort nawet w kociarni."
     },
     adopted: {
       eyebrow: "Dobre wieści",
@@ -71,62 +72,64 @@ const KOCIAMBERKI_CMS = {
     },
     rainbow: {
       eyebrow: "Zawsze w naszych sercach",
-      title: "Miłość zostaje z nami.",
-      intro: "Choć dziś nie ma ich już z nami, wciąż są częścią naszej historii. Pamiętamy o kotach, które odeszły za Tęczowy Most i na zawsze zostawiły ślad w naszych sercach."
+      eyebrow: "",
+      title: "",
+      intro: "Choć dziś nie ma ich już z nami, wciąż są częścią naszej historii. Pamiętamy o kotach, które odeszły za Tęczowy Most i na zawsze zostawiły ślad w naszych sercach"
     },
     contact: {
-      eyebrow: "Kontakt",
-      title: "Porozmawiajmy o kocich sprawach.",
-      intro: "W sprawie adopcji, domu tymczasowego, wolontariatu i aktualnych potrzeb napisz do nas przez Facebooka lub Instagram."
+      eyebrow: "",
+      title: "",
+      intro: ""
     },
     adoption: {
       eyebrow: "Dom stały",
-      title: "Zostań domem na zawsze",
-      intro: "Adopcja to odpowiedzialna decyzja i początek wspólnej historii. Przeprowadzamy ją spokojnie, krok po kroku, dbając o potrzeby kota i domowników.",
-      steps: ["Napisz do nas na Instagramie lub Facebooku i opowiedz, jakiego kota chcesz poznać.", "Porozmawiamy i umówimy spotkanie z kotem.", "Przed adopcją odwiedzimy dom, by sprawdzić zabezpieczenia i przygotowanie.", "Podejmujemy wspólną decyzję, podpisujemy umowę adopcyjną i pozostajemy w kontakcie po adopcji."],
-      requirements: ["Zabezpieczony balkon i okna.", "Brak roślin trujących dla kotów.", "Karmienie BARF-em lub wysokomięsną karmą mokrą.", "Cierpliwość i gotowość, by dać kotu czas na aklimatyzację."],
+      title: "",
+      intro: "Adopcja kota to wspaniała sprawa, ale także ogromna odpowiedzialność. Często trafiają do nas koty chore, koty, które latami żyły na ulicy, zostały wyrzucone z domu lub doznały krzywdy z ręki człowieka. Z tego powodu nie wydajemy naszych kotów w tzw. “dobre ręce” tylko na słowo. Przeprowadzamy procedurę adopcyjną, żeby zapewnić naszym podopiecznym odpowiedzialny dom i długie, szczęśliwe życie.",
+      steps: ["Napisz do nas na Instagramie lub Facebooku, jakiego kota szukasz lub który wpadł Ci w oko na naszej stronie. Będziemy mogły udzielić więcej informacji na jego temat i umówić się na zapoznanie z kociakiem w kociarni bądź w domu tymczasowym.", "Kolejnym krokiem jest wizyta przedadopcyjna w docelowym miejscu zamieszkania kota, dzięki której mamy możliwość upewnić się, że warunki są odpowiednie dla kota, a także odpowiedzieć na Twoje pytania i rozwiać wszelkie wątpliwości dotyczące kota, jego zdrowia, diety czy okresu adaptacyjnego.", "Po takiej wizycie przychodzi czas na decyzję i jeśli obie strony są zgodne, umawiamy się na termin przekazania kotka i podpisania umowy adopcyjnej."],
+      requirements: ["Zabezpieczony balkon i/lub okna", "Brak trujących roślin", "Żywienie zgodne z kocią naturą - BARF lub puszki wysokomięsne", "Cierpliwość w czasie aklimatyzacji kota w nowym miejscu"],
       formLabel: "Napisz do nas na Instagramie lub Facebooku"
     },
     foster: {
       eyebrow: "Dom tymczasowy",
-      title: "Otwórz dom na koci przystanek",
-      intro: "Dom tymczasowy pomaga kotu, który źle znosi pobyt w kociarni lub wymaga szczególnej opieki. Szukamy domów dla kotów jedynaków, przewlekle chorych, z obniżoną odpornością lub alergiami. Krótkie pobyty organizujemy tylko wtedy, gdy wyraźnie o tym informujemy.",
-      provides: ["Karmę i żwirek.", "Opiekę weterynaryjną.", "Wsparcie wolontariuszek i pomoc w codziennych pytaniach."],
-      caregiver: ["Bezpieczne miejsce i codzienną opiekę.", "Cierpliwość oraz obserwację potrzeb kota.", "Współpracę z fundacją i informowanie o samopoczuciu podopiecznego."],
+      title: "",
+      intro: "Nie wszyscy nasi podopieczni są od razu gotowi do adopcji, niektórzy natomiast źle znoszą pobyt w kociarni. Możesz zostać ich bezpiecznym przystankiem na drodze do nowego domu stałego. Domy tymczasowe są potrzebne dla kotów, które z różnych przyczyn nie mogą żyć w większym stadzie lub wymagają szczególnej troski.",
+      lookingFor: ["bezwzględnych jedynaków, u których pobyt w kociarni może powodować stres i/lub odbić się na zdrowiu", "kotów, które są przewlekle chore i potrzebują więcej uwagi", "kotów ze słabszą odpornością, podatnych na wirusy środowiskowe", "alergików, którzy nie mogą jeść wszystkich rodzajów białka i wymagają utrzymania diety"],
+      procedure: "Dom tymczasowy obowiązuje taka sama procedura, jak dom stały.",
+      provides: ["Karmę i żwirek, zależnie od potrzeb kota", "Opiekę weterynaryjną", "Wsparcie wolontariuszy"],
+      important: "Dom tymczasowy nie jest na czas określony (tydzień, miesiąc czy pół roku), tylko do czasu znalezienia domu stałego. Nie szukamy domów krótkoterminowych, chyba że wyraźnie zaznaczymy to w ogłoszeniu.",
       formLabel: "Zgłoś się na dom tymczasowy"
     },
     volunteer: {
       eyebrow: "Wolontariat",
-      title: "Masz trochę czasu? Koty mają dla Ciebie mruknięcie.",
-      intro: "Wolontariat obejmuje dyżury dwa razy dziennie — rano i wieczorem. Karmimy, sprzątamy, podajemy leki, bawimy się z kotami i zapewniamy im spokojną obecność. Grafik ustalamy na kolejny tydzień w niedzielę wieczorem. Przydaje się też pomoc w transporcie oraz przy fotografowaniu, rękodziele, zbieraniu, opisywaniu, pakowaniu i wysyłaniu fantów na bazarek.",
+      title: "",
+      intro: "Czy masz trochę czasu wolnego i chęć oddać jego część bezdomnym kotom? Pomoc ma wiele form, ale gdy każdy zajmuje się jakimś kawałkiem, wszystko nabiera kształtu. Nie musisz mieć specjalistycznej wiedzy. Liczą się chęci, zaangażowanie i otwarte serce dla tych cudownych istot. Razem możemy więcej!",
       roles: [
-        { title: "Opieka i dyżury", text: "Karmienie, sprzątanie, zabawa i spokojna obecność przy kotach." },
-        { title: "Transporty", text: "Pomoc w dojazdach do lecznicy, domów tymczasowych i na spotkania." },
-        { title: "Zdjęcia i ogłoszenia", text: "Pokazywanie osobowości podopiecznych i szukanie im dobrych domów." },
-        { title: "Organizacja i bazarek", text: "Wsparcie wydarzeń, zbiórek rzeczowych oraz codziennych spraw stowarzyszenia." }
+        { title: "Dyżury i opieka nad kotami", text: "Koty mają opiekę w kociarni dwa razy dziennie - rano i wieczorem. W zakres obowiązków wchodzi karmienie, sprzątanie, podawanie leków, zabawa i przede wszystkim poświęcenie czasu kotom na mizianki. Grafik ustalamy z góry na cały tydzień w niedzielę wieczorem." },
+        { title: "Transport", text: "Często potrzebna jest pomoc w dowiezieniu kotów do lecznicy lub domów tymczasowych, odbieraniu fantów na bazarki i transporcie przy wydarzeniach w terenie." },
+        { title: "Wsparcie kreatywne i organizacyjne", text: "Szukamy osób do szerokiego zakresu prac “około kocich”. Sprawnie operujesz aparatem? Nasze koty chętnie pomodelują. Zdjęcia podopiecznych są bardzo istotne i pomocne, gdy szukamy im domów. Może lubisz prace kreatywne? Chętnie przyjmiemy stworzone przez Ciebie fanty do sprzedaży, z której dochód przeznaczymy na naszych podopiecznych. Szukamy też pomocy w organizacji bazarków online - zbieranie fantów od darczyńców, robienie zdjęć fantów, wystawianie ich oraz pakowanie i wysyłka." }
       ],
       formLabel: "Napisz do nas o wolontariacie"
     },
     physical: {
-      eyebrow: "Jak pomóc?",
-      title: "Paczka, która zmienia zwykły dzień w dobry dzień.",
-      intro: "Najbardziej przydają nam się rzeczy z listy poniżej. Przy kotach ze specjalnymi potrzebami aktualizujemy ją na bieżąco.",
+      eyebrow: "",
+      title: "",
+      intro: "",
       needs: [
-        { name: "Karma mokra wysokomięsna", note: "Różne smaki pomagają dopasować posiłek do kociego apetytu.", image: "/assets/needs/wet-food.svg", alt: "Ilustracja puszki mokrej karmy dla kota", examples: ["MAC’s, Mjamjam, Animonda, Smilla", "Wild Freedom, Dolina Noteci, John Dog", "Pan Mięsko, GranataPet, Wiejska Zagroda, Purizon, Animal Island"] },
-        { name: "Środki czystości", note: "Czysta przestrzeń to większy komfort i bezpieczeństwo podopiecznych.", image: "/assets/needs/cleaning.svg", alt: "Ilustracja środków czystości", examples: ["Rękawiczki, płyny do podłóg i powierzchni", "Środki do dezynfekcji rąk i powierzchni, Virkon", "Ręczniki papierowe, gąbki, płyn do naczyń, worki na śmieci"] },
-        { name: "Żwirek", note: "Najlepiej sprawdza się drobny, zbrylający i bezzapachowy.", image: "/assets/needs/litter.svg", alt: "Ilustracja worka żwirku dla kota", examples: ["Cats Best Original — czerwone opakowanie", "Żwirek bentonitowy Benek"] },
-        { name: "Suplementy", note: "Przy suplementach prosimy wcześniej zapytać o aktualne zalecenia.", image: "/assets/needs/supplements.svg", alt: "Ilustracja suplementów dla kota", examples: ["Suplementy zalecone dla podopiecznych — zapytaj o bieżące potrzeby"] },
-        { name: "Smaczki", note: "Pomagają w oswajaniu, nauce i budowaniu dobrych skojarzeń.", image: "/assets/needs/treats.svg", alt: "Ilustracja smaczków dla kota", examples: ["Smaczki i sosiki pomagające w oswajaniu", "Przysmaki ułatwiające podawanie leków"] }
+        { name: "Karma mokra wysokomięsna", note: "", image: "/assets/needs/wet-food.svg", alt: "Ilustracja puszki mokrej karmy dla kota", examples: ["MACs, Mjamjam, Animonda, Smilla, Wild freedom, Dolina Noteci, John dog, Pan Mięsko, GranataPet, Wiejska zagroda, Purizon, Animal Island"] },
+        { name: "Środki czystości", note: "", image: "/assets/needs/cleaning.svg", alt: "Ilustracja środków czystości", examples: ["Rękawiczki jednorazowe", "Płyny do podłóg i powierzchni", "Środki do dezynfekcji rąk i powierzchni", "Ręczniki papierowe", "Gąbki i płyn do mycia naczyń", "Płyn do prania i płukania", "Virkon", "Worki na śmieci (wszystkie rozmiary i ilości)"] },
+        { name: "Żwirek", note: "W kociarni najbardziej sprawdza nam się żwirek roślinny Cats Best Original (z czerwoną etykietką) oraz żwirek bentonitowy Benek.", image: "/assets/needs/litter.svg", alt: "Ilustracja worka żwirku dla kota", examples: [] },
+        { name: "Smaczki i sosiki", note: "Jeśli chcesz dorzucić do paczki coś ekstra dla naszych cudaków - SMACZKI. Bardzo pomagają w oswajaniu nieufnych kotów. Z kolei do leków często używamy przysmaków w formie sosików.", image: "/assets/needs/treats.svg", alt: "Ilustracja smaczków dla kota", examples: [] }
       ],
-      courierNote: "Wysyłkę kurierem ustalamy indywidualnie. Napisz do nas na Facebooku lub Instagramie, a adres przekażemy w wiadomości prywatnej."
+      introText: "Oprócz wsparcia finansowego równie ważne jest wsparcie rzeczowe, dzięki któremu możemy zapewnić naszym podopiecznym wszystko, czego potrzebują na co dzień. Karma, żwirek, podkłady higieniczne czy środki czystości to produkty, które zużywamy każdego dnia, a których zakup stanowi istotną część kosztów opieki nad kociakami. Jeśli masz ochotę zrobić kotom paczkę lub zorganizować zbiórkę u siebie w pracy/szkole, można zawrzeć w nich listę przykładowych rzeczy poniżej. Przy kotach ze specjalnymi potrzebami aktualizujemy ją na bieżąco.",
+      courierNote: "Wysyłkę kurierem lub odwiedziny u kotków z prezentami ustalamy indywidualnie. Napisz do nas na Facebooku lub Instagramie, a adres przekażemy w wiadomości prywatnej."
     },
     paws: {
       eyebrow: "Ocalone Łapki",
-      title: "Mały pakiet, wielka pomoc dla kocich łapek.",
-      intro: "Na Ocalone Łapki możesz wybrać jeden z dostępnych pakietów, a platforma zamienia wsparcie na konkretne produkty dla podopiecznych. Płatność i realizacja zamówienia odbywają się na zewnętrznej stronie.",
+      title: "",
+      intro: "Jeśli nie masz możliwości podjechać do nas z darami lub zakupy online z wysyłką to dla Ciebie utrapienie, przychodzimy z innym rozwiązaniem. Nasze Stowarzyszenie dołączyło do platformy Ocalone Łapki. Na ich stronie możesz wybrać jeden z pakietów lub produktów z różnych półek cenowych, a wybrane produkty zostaną dostarczone do kociaków. Nie pokrywasz wtedy kosztów wysyłki, a realnie wspierasz naszą kociarnię.",
       processTitle: "Jak działa wsparcie przez Ocalone Łapki?",
       process: [
-        "Wybierasz na stronie produkty lub pakiet o wybranej wartości.",
+        "Wybierasz pakiet Mini/Standard/Maxi lub produkt na stronie Ocalone Łapki.",
         "Wpłata jest obsługiwana przez platformę Ocalone Łapki.",
         "Wybrane produkty trafiają do podopiecznych, a koszt wysyłki pokrywa platforma."
       ],
@@ -134,19 +137,19 @@ const KOCIAMBERKI_CMS = {
     },
     bazaar: {
       eyebrow: "Bazarek",
-      title: "Licytujesz? Pomagasz!",
-      intro: "Na naszej dedykowanej grupie Facebooka wystawiamy fanty do licytacji. Każda edycja ma własny cel szczegółowy, który może się zmieniać.",
+      title: "",
+      intro: "Licytujesz? Pomagasz! Na naszej dedykowanej grupie na Facebooku znajdziesz mnóstwo fantów do licytacji, a każda edycja ma swój szczególny cel. Zakup fantów to realne wsparcie naszych podopiecznych.",
       status: "to-complete",
       statusDetails: {
         collecting: { title: "Zbieramy fanty na kolejną edycję", text: "Przygotowujemy bazarek i kompletujemy rzeczy do licytacji. Szczegóły zbiórki fantów publikujemy na naszej grupie Facebook." },
         live: { title: "Bazarek trwa!", text: "Wejdź do dedykowanej grupy, sprawdź aktualne fanty i zasady licytacji. Każda edycja wspiera wskazany cel szczegółowy." },
         soon: { title: "Aktualności o bazarku", text: "Obserwuj naszą grupę na Facebooku." },
-        "to-complete": { title: "Aktualny status bazarku", text: "do uzupełnienia" }
+        "to-complete": { title: "Szczegóły kolejnej edycji już wkrótce", text: "Obserwuj naszą grupę na Facebooku." }
       }
     },
     finance: {
       eyebrow: "Wsparcie finansowe",
-      title: "Pomóż nam opłacić leczenie i codzienną opiekę.",
+      title: "",
       intro: "Zbiórki prowadzimy na zewnętrznych platformach, gdzie znajdziesz aktualny cel, postęp i historię wpłat. Wpłata trafia bezpośrednio przez wybraną platformę.",
       bankTransfer: { account: "46102040270000150221265346", title: "Darowizna na realizację celów stowarzyszenia" },
       fundraisers: [
@@ -179,10 +182,12 @@ const KOCIAMBERKI_CMS = {
     },
     tax: {
       eyebrow: "1,5% podatku",
-      title: "Przekaż 1,5% na kocią opiekę.",
+      title: "",
       intro: "Stowarzyszenie nie ma statusu OPP, dlatego 1,5% podatku jest przekazywane przez Fundację Studencką Młodzi-Młodym. W zeznaniu PIT wpisuje się KRS fundacji oraz cel szczegółowy KOCIAMBERKI 22457.",
-      whyTitle: "Dlaczego przez Młodzi-Młodym?",
-      whyText: "Fundacja Młodzi-Młodym ma status organizacji pożytku publicznego i udostępnia partnerom swój KRS oraz indywidualny cel szczegółowy. W PIT wpisujesz KRS Fundacji, a kod celu pozwala przypisać przekazane 1,5% do Kociamberków. Przekazanie tej części podatku nie zwiększa kwoty podatku.",
+      firstTitle: "Przekaż 1,5% podatku dla naszych mruczących podopiecznych!",
+      firstText: "Chcesz pomóc bezdomnym i potrzebującym kotom? Przekaż 1,5% swojego podatku na rzecz stowarzyszenia Kociamberki - Mrucząca Przystań w Poznaniu. Każdego dnia staramy się, aby koty, które trafiają pod naszą opiekę, miały bezpieczne miejsce, pełne miseczki i szansę na lepsze życie we własnym, nowym i kochającym domu. Jeśli bliskie Ci są kocie losy, możesz pomóc nam w tej codziennej pracy, przekazując 1,5% swojego podatku na rzecz Kociamberków.",
+      whyTitle: "Dlaczego Młodzi Młodym?",
+      whyText: "Nasze Stowarzyszenie jest wpisane do Krajowego Rejestru Sądowego (KRS), ale nie posiada statusu organizacji pożytku publicznego (OPP), który jest niezbędny do samodzielnego pozyskiwania 1,5% podatku. Dlatego nawiązaliśmy współpracę z Fundacją Studencką Młodzi-Młodym, która umożliwia nam zbieranie środków z 1,5% podatku. Dzięki temu możesz wesprzeć Kociamberki, wpisując w swoim zeznaniu podatkowym numer KRS Fundacji oraz nasz indywidualny cel szczegółowy.",
       notice: "W zeznaniu PIT wpisz KRS Fundacji Młodzi-Młodym, a w polu celu szczegółowego podaj dokładną nazwę i indywidualny kod przypisany Kociamberkom. Środki są przekazywane Fundacji, a następnie rozliczane na rzecz partnera zgodnie z porozumieniem. Przed rozliczeniem sprawdź dane w aktualnej instrukcji stowarzyszenia.",
       krs: "0000270261",
       goal: "KOCIAMBERKI",
