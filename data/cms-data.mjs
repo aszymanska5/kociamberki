@@ -34,7 +34,7 @@ const KOCIAMBERKI_CMS = {
     { id: "lucek", name: "Lucek", status: "adopted", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/lucek1.webp", photos: ['/assets/cats/lucek1.webp', '/assets/cats/lucek2.webp', '/assets/cats/lucek3.webp'], description: "" },
     { id: "molly", name: "Molly", status: "adopted", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/molly1.webp", photos: ['/assets/cats/molly1.webp', '/assets/cats/molly2.webp', '/assets/cats/molly3.webp'], description: "" },
     { id: "borneo", name: "Borneo", status: "patronage", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/borneo1.webp", photos: ['/assets/cats/borneo1.webp', '/assets/cats/borneo2.webp'], description: "", seasonal: true, wishes: ["Lorem ipsum", "Lorem ipsum"] },
-    { id: "teodor", name: "Teodor", status: "urgent", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/teodor1.webp", photos: ['/assets/cats/teodor1.webp', '/assets/cats/teodor2.webp', '/assets/cats/teodor3.webp'], description: "", seasonal: true, wishes: ["Lorem ipsum", "Lorem ipsum"] },
+    { id: "teodor", name: "Teodor", status: "urgent", categories: ["urgent", "patronage"], ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/teodor1.webp", photos: ['/assets/cats/teodor1.webp', '/assets/cats/teodor2.webp', '/assets/cats/teodor3.webp'], description: "", seasonal: true, wishes: ["Lorem ipsum", "Lorem ipsum"] },
     { id: "april", name: "April", status: "adoption", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/april1.webp", photos: ['/assets/cats/april1.webp', '/assets/cats/april2.webp', '/assets/cats/april3.webp'], description: "" },
     { id: "aurora", name: "Aurora", status: "adoption", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/aurora.webp", photos: ['/assets/cats/aurora.webp'], description: "" },
     { id: "beta", name: "Beta", status: "adoption", ageMonths: null, sex: "", sexLabel: "Lorem ipsum", ageLabel: "Lorem ipsum", fivfelv: "Lorem ipsum", company: "Lorem ipsum", photo: "/assets/cats/beta.webp", photos: ['/assets/cats/beta.webp'], description: "" },
@@ -65,7 +65,7 @@ const KOCIAMBERKI_CMS = {
       title: "",
       intro: "Każdy z naszych kotów marzy o jednym – własnym, kochającym domu. Poznaj naszych podopiecznych, zakochaj się i podaruj szansę na szczęśliwe życie"
     },
-    santa: {
+    patronat: {
       eyebrow: "Koty w potrzebie",
       title: "",
       intro: "Niektóre z naszych kotów wymagają szczególnej opieki. Możesz pomóc nam spełnić ich potrzeby zostając Kocim Patronem. Wspólnymi siłami możemy zapewnić tym wyjątkowym kotom komfort nawet w kociarni."
@@ -204,6 +204,8 @@ const KOCIAMBERKI_CMS = {
       eyebrow: "1,5% podatku",
       title: "",
       intro: "Stowarzyszenie nie ma statusu OPP, dlatego 1,5% podatku jest przekazywane przez Fundację Studencką Młodzi-Młodym. W zeznaniu PIT wpisuje się KRS fundacji oraz cel szczegółowy KOCIAMBERKI 22457.",
+      spendingTitle: "Na co przeznaczamy środki z 1,5% podatku?",
+      spendingText: "Podobnie jak w przypadku większości organizacji pomagających zwierzętom, naszym największym wydatkiem są rachunki za leczenie weterynaryjne naszych podopiecznych. Środki z 1,5% podatku pomagają nam spłacać zadłużenie w lecznicy, dzięki czemu możemy nadal korzystać z jej usług i bez obaw przywozić tam koty, które potrzebują pomocy. Oprócz opłat za opiekę medyczną, środki te pomagają nam również w bieżącym utrzymaniu kociarni, możemy dzięki nimi w każdej nagłej potrzebie dokupić dla naszych podopiecznych żwirek czy też niezbędne do zdrowego funkcjonowania naszych kotków jedzonko.",
       firstTitle: "Przekaż 1,5% podatku dla naszych mruczących podopiecznych!",
       firstText: "Chcesz pomóc bezdomnym i potrzebującym kotom? Przekaż 1,5% swojego podatku na rzecz stowarzyszenia Kociamberki - Mrucząca Przystań w Poznaniu. Każdego dnia staramy się, aby koty, które trafiają pod naszą opiekę, miały bezpieczne miejsce, pełne miseczki i szansę na lepsze życie we własnym, nowym i kochającym domu. Jeśli bliskie Ci są kocie losy, możesz pomóc nam w tej codziennej pracy, przekazując 1,5% swojego podatku na rzecz Kociamberków.",
       whyTitle: "Dlaczego Młodzi Młodym?",

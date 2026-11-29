@@ -13,7 +13,7 @@
   var filters = { status: "all", sex: "all", age: "all" };
   var toastTimer, currentRoute = "start";
   var routes = {
-    start: 1, adopcja: 1, "koci-mikolaj": 1, adoptowane: 1, "teczowy-most": 1,
+    start: 1, adopcja: 1, "patronat": 1, adoptowane: 1, "teczowy-most": 1,
     "dom-staly": 1, "dom-tymczasowy": 1, "pomoc-rzeczowa": 1, "ocalone-lapki": 1,
     bazarek: 1, "wsparcie-finansowe": 1, podatek: 1, wolontariat: 1,
     aktualnosci: 1, kontakt: 1, quiz: 1, "polityka-prywatnosci": 1
@@ -194,11 +194,11 @@
       }).join("") + '<p style="margin:12px 0 0;color:#766c62;font-size:12px;line-height:1.6">' + esc(c.courierNote) + "</p></div></div></section>";
   }
   function seasonalView() {
-    var copy = CMS.pagesContent.santa;
+    var copy = CMS.pagesContent.patronat;
     var cats = CMS.cats.filter(function (cat) { return cat.seasonal && ["urgent", "adoption", "foster"].indexOf(cat.status) !== -1; });
     return pageHero(copy.eyebrow, copy.title, copy.intro) +
       '<section class="section compact"><div class="container"><div class="cards-grid">' + cats.map(function (cat) {
-        return '<article class="cat-card ' + (cat.status === "urgent" ? "urgent" : cat.status === "foster" ? "foster" : "") + '"><span class="status-badge"><i class="fa-solid fa-gift"></i> Koci Mikołaj</span><img class="cat-photo" src="' + attr(cat.photo) + '" alt="Kot ' + esc(cat.name) + '" loading="lazy"><h3><a href="#kot/' + attr(cat.id) + '">' + esc(cat.name) + '</a></h3><p class="cat-intro">' + esc(cat.sexLabel || "Lorem ipsum") + " · " + esc(cat.ageLabel || "Lorem ipsum") + " · " + esc(cat.fivfelv) + '</p><p style="color:#737875;font-size:13px;line-height:1.65">Lorem ipsum</p><div class="drop-box" style="padding:15px;margin:12px 0"><strong style="font-size:12px">🎁 Lista życzeń do Mikołaja</strong><ul class="check-list" style="margin:10px 0 0">' + (cat.wishes || []).map(function (wish) { return '<li><i class="fa-solid fa-star"></i><span>' + esc(wish) + "</span></li>"; }).join("") + '</ul></div><button class="button" style="width:100%" data-action="santa" data-cat="' + attr(cat.id) + '">🎅 Zostań Mikołajem ' + esc(cat.name) + "</button></article>";
+        return '<article class="cat-card ' + (cat.status === "urgent" ? "urgent" : cat.status === "foster" ? "foster" : "") + '"><span class="status-badge"><i class="fa-solid fa-gift"></i> Patronat</span><img class="cat-photo" src="' + attr(cat.photo) + '" alt="Kot ' + esc(cat.name) + '" loading="lazy"><h3><a href="#kot/' + attr(cat.id) + '">' + esc(cat.name) + '</a></h3><p class="cat-intro">' + esc(cat.sexLabel || "Lorem ipsum") + " · " + esc(cat.ageLabel || "Lorem ipsum") + " · " + esc(cat.fivfelv) + '</p><p style="color:#737875;font-size:13px;line-height:1.65">Lorem ipsum</p><div class="drop-box" style="padding:15px;margin:12px 0"><strong style="font-size:12px">🎁 Lista potrzeb</strong><ul class="check-list" style="margin:10px 0 0">' + (cat.wishes || []).map(function (wish) { return '<li><i class="fa-solid fa-star"></i><span>' + esc(wish) + "</span></li>"; }).join("") + '</ul></div><button class="button" style="width:100%" data-action="patronat" data-cat="' + attr(cat.id) + '">🐾 Zostań patronem ' + esc(cat.name) + "</button></article>";
       }).join("") + "</div></div></section>";
   }
   function memoryView(status) {
@@ -262,11 +262,11 @@
     return pageHero(c.eyebrow, c.title, c.intro) +
       '<section class="section compact"><div class="container contact-grid"><div class="content-card"><h3>Napisz do nas</h3><p style="color:#747976;line-height:1.65;font-size:13px">Najłatwiej skontaktujesz się z nami przez wiadomość na Instagramie lub Facebooku. Odpowiemy, kiedy skończymy karmić, sprzątać albo głaskać.</p><div class="social-row">' + socialLinksMarkup(s.socialLinks) + '</div></div><div class="content-card"><h3>Dane stowarzyszenia</h3><div class="contact-item"><span class="contact-icon"><i class="fa-solid fa-id-card"></i></span><div><small>NIP · REGON</small><strong>' + esc(s.nip) + " · " + esc(s.regon) + "</strong></div></div></div></div></section>";
   }
-  function santaModal(cat) {
+  function patronatModal(cat) {
     var drop = CMS.siteSettings.dropPoints[0];
     var detail = drop.detail ? " · " + drop.detail : "";
     var copy = drop.name + ": " + drop.address + detail + " · Dar dla: " + cat.name;
-    openModal('<div class="success-card"><div class="success-icon">🎁</div><h2>Zostań Mikołajem ' + esc(cat.name) + '</h2><p>Wybierz coś z listy życzeń i wyślij paczkę do naszego punktu. Dopisz imię <strong>' + esc(cat.name) + '</strong>, żebyśmy wiedzieli, dla kogo jest prezent.</p><div class="drop-box" style="text-align:left"><strong>' + esc(drop.name) + '</strong><p style="margin:7px 0;color:#766a60;font-size:13px">' + esc(drop.address + detail) + '</p><button class="button ghost small" data-action="copy" data-copy="' + attr(copy) + '"><i class="fa-regular fa-copy"></i> Kopiuj instrukcję wysyłki</button></div><button class="button" style="margin-top:14px" data-action="close-modal">Gotowe, dziękuję</button></div>');
+    openModal('<div class="success-card"><div class="success-icon">🎁</div><h2>Zostań patronem ' + esc(cat.name) + '</h2><p>Wybierz coś z listy życzeń i wyślij paczkę do naszego punktu. Dopisz imię <strong>' + esc(cat.name) + '</strong>, żebyśmy wiedzieli, dla kogo jest prezent.</p><div class="drop-box" style="text-align:left"><strong>' + esc(drop.name) + '</strong><p style="margin:7px 0;color:#766a60;font-size:13px">' + esc(drop.address + detail) + '</p><button class="button ghost small" data-action="copy" data-copy="' + attr(copy) + '"><i class="fa-regular fa-copy"></i> Kopiuj instrukcję wysyłki</button></div><button class="button" style="margin-top:14px" data-action="close-modal">Gotowe, dziękuję</button></div>');
   }
   function catProfileView(cat) {
     activeGalleryCat = cat;
@@ -280,7 +280,7 @@
     var gallery = '<div class="cat-profile-gallery"><div class="profile-gallery-stage">' + previous + '<img class="cat-profile-image" id="gallery-image" src="' + attr(photos[0]) + '" alt="Zdjęcie kota ' + esc(cat.name) + '">' + next + '</div>' + dots + "</div>";
     var adoptAction = cat.status === "adopted" || cat.status === "rainbow" ? '<p class="profile-unavailable">Lorem ipsum</p>' : '<button class="button" data-action="adopt" data-cat="' + attr(cat.id) + '">' + (cat.status === "foster" ? "Chcę zostać domem tymczasowym dla " : "Chcę adoptować ") + esc(cat.name) + "</button>";
     var sleepy = cat.description ? '<section class="cat-profile-description"><h2>Opis</h2><p>' + esc(cat.description) + "</p></section>" : '<div class="sleepy-note cat-profile-sleepy"><span class="sleepy-illustration" aria-hidden="true">😴🐈</span><strong>😴 OPIS W TRAKCIE DRZEMKI, NIEDŁUGO SIĘ POJAWI!</strong><span>(Opis czeka na akceptację Naczelnego Mruczka – dopytaj o mnie u dziewczyn!)</span></div>';
-    return '<section class="page-hero cat-profile-hero"><div class="container"><a class="text-link" href="' + back + '"><i class="fa-solid fa-arrow-left"></i> ' + backLabel + '</a></div></section><section class="section compact"><div class="container"><article class="cat-profile-page"><div class="cat-profile-grid">' + gallery + '<div class="cat-profile-info"><span class="status-badge ' + (cat.status === "urgent" ? "urgent" : cat.status === "foster" ? "foster" : "") + '">' + esc(labelStatus(cat.status)) + '</span><h1>' + esc(cat.name) + '</h1><p class="cat-profile-kicker"><strong>Info</strong><span>Lorem ipsum</span></p><div class="cat-profile-facts"><div class="meta-item"><span class="meta-label">Płeć</span><span class="meta-value">' + esc(cat.sexLabel || cat.sex || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">Wiek</span><span class="meta-value">' + esc(cat.ageLabel || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">FIV / FeLV</span><span class="meta-value">' + esc(cat.fivfelv || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">Towarzystwo</span><span class="meta-value">' + esc(cat.company || "Lorem ipsum") + '</span></div></div></div></div>' + sleepy + '<div class="cat-profile-cta">' + adoptAction + (cat.wishes ? '<button class="button ghost" data-action="santa" data-cat="' + attr(cat.id) + '">🎁 Lista życzeń</button>' : "") + '</div></article></div></section>';
+    return '<section class="page-hero cat-profile-hero"><div class="container"><a class="text-link" href="' + back + '"><i class="fa-solid fa-arrow-left"></i> ' + backLabel + '</a></div></section><section class="section compact"><div class="container"><article class="cat-profile-page"><div class="cat-profile-grid">' + gallery + '<div class="cat-profile-info"><span class="status-badge ' + (cat.status === "urgent" ? "urgent" : cat.status === "foster" ? "foster" : "") + '">' + esc(labelStatus(cat.status)) + '</span><h1>' + esc(cat.name) + '</h1><p class="cat-profile-kicker"><strong>Info</strong><span>Lorem ipsum</span></p><div class="cat-profile-facts"><div class="meta-item"><span class="meta-label">Płeć</span><span class="meta-value">' + esc(cat.sexLabel || cat.sex || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">Wiek</span><span class="meta-value">' + esc(cat.ageLabel || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">FIV / FeLV</span><span class="meta-value">' + esc(cat.fivfelv || "Lorem ipsum") + '</span></div><div class="meta-item"><span class="meta-label">Towarzystwo</span><span class="meta-value">' + esc(cat.company || "Lorem ipsum") + '</span></div></div></div></div>' + sleepy + '<div class="cat-profile-cta">' + adoptAction + (cat.wishes ? '<button class="button ghost" data-action="patronat" data-cat="' + attr(cat.id) + '">🎁 Lista życzeń</button>' : "") + '</div></article></div></section>';
   }
   function openModal(content) {
     modalRoot.innerHTML = '<div class="modal" role="document">' + content + "</div>";
@@ -337,7 +337,7 @@
       return profileCat ? profileCat.name : "Profil kota";
     }
     var titles = {
-      adopcja: "Do adopcji", quiz: "Quiz doboru kota", "koci-mikolaj": "Całoroczny Koci Mikołaj",
+      adopcja: "Do adopcji", quiz: "Quiz doboru kota", "patronat": "Patronat",
       adoptowane: "Adoptowane", "teczowy-most": "Za Tęczowym Mostem", "dom-staly": "Dom stały",
       "dom-tymczasowy": "Dom tymczasowy", "pomoc-rzeczowa": "Pomoc rzeczowa", "ocalone-lapki": "Ocalone Łapki",
       bazarek: "Bazarek", "wsparcie-finansowe": "Wsparcie finansowe", podatek: "1,5% podatku",
@@ -354,7 +354,7 @@
     if (currentRoute === "start") page = homeView();
     else if (currentRoute === "adopcja") page = adoptionView();
     else if (currentRoute === "quiz") page = quizView();
-    else if (currentRoute === "koci-mikolaj") page = seasonalView();
+    else if (currentRoute === "patronat") page = seasonalView();
     else if (currentRoute === "adoptowane") page = memoryView("adopted");
     else if (currentRoute === "teczowy-most") page = memoryView("rainbow");
     else if (currentRoute === "dom-staly") page = adoptionContentView();
@@ -424,7 +424,7 @@
     else if (action === "tinder") { tinderMode = true; tinderIndex = 0; render(); }
     else if (action === "next-cat") { tinderIndex += 1; render(); }
     else if (action === "match") { var match = catById(target.getAttribute("data-cat")); if (match) showMatch(match); }
-    else if (action === "santa") { var santa = catById(target.getAttribute("data-cat")); if (santa) santaModal(santa); }
+    else if (action === "patronat") { var patronCat = catById(target.getAttribute("data-cat")); if (patronCat) patronatModal(patronCat); }
     else if (action === "copy") copyText(target.getAttribute("data-copy"));
     else if (action === "close-modal") closeModal();
     else if (action === "gallery-prev") galleryMove(-1);

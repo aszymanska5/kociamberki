@@ -14,7 +14,7 @@ const client = createClient({ projectId, dataset, apiVersion: "2026-01-01", useC
 
 async function main() {
   const [cats, pages, settings] = await Promise.all([
-    client.fetch('*[_type == "cat" && _id in path("drafts.**")] | order(sortOrder asc) {name, category, needs, "photoCount": count(photos[])}'),
+    client.fetch('*[_type == "cat" && _id in path("drafts.**")] | order(sortOrder asc) {name, categories, category, needs, "photoCount": count(photos[])}'),
     client.fetch('count(*[_type == "pageContent" && _id in path("drafts.**")])'),
     client.fetch('count(*[_type == "siteSettings" && _id == "drafts.siteSettings"])'),
   ]);
@@ -23,7 +23,7 @@ async function main() {
     draftCats: cats.length,
     totalDraftPhotos: cats.reduce((sum, cat) => sum + cat.photoCount, 0),
     catsWithoutPhotos: cats.filter((cat) => !cat.photoCount).map((cat) => cat.name),
-    categories: Object.fromEntries([...new Set(cats.map((cat) => cat.category))].sort().map((category) => [category, cats.filter((cat) => cat.category === category).length])),
+    categories: Object.fromEntries([...new Set(cats.flatMap((cat) => cat.categories || (cat.category ? [cat.category] : [])))].sort().map((category) => [category, cats.filter((cat) => (cat.categories || [cat.category]).includes(category)).length])),
     remainingNeedPlaceholders: cats.flatMap((cat) => cat.needs || []).filter((need) => need.trim().toLowerCase() === "lorem ipsum").length,
     draftPages: pages,
     draftSiteSettings: settings,

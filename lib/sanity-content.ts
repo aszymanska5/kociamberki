@@ -3,18 +3,24 @@ import CMS_SOURCE from "../data/cms-data.mjs";
 import { normalizePolishTypography } from "./typography";
 
 const fallback = normalizePolishTypography(CMS_SOURCE);
+fallback.cats = fallback.cats.map((cat: any) => ({
+  ...cat,
+  categories: cat.categories || (cat.seasonal ? [cat.status, "patronage"].filter((category: string, index: number, all: string[]) => all.indexOf(category) === index) : [cat.status]),
+  ageMonths: Number.isFinite(cat.ageMonths) ? cat.ageMonths : null,
+  ageLabel: typeof cat.ageLabel === "string" && cat.ageLabel !== "Lorem ipsum" ? cat.ageLabel : "",
+}));
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "jse6ou94";
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 const client = createClient({ projectId, dataset, apiVersion: "2026-01-01", useCdn: false });
 
 const publishedCatsQuery = `*[_type == "cat" && !(_id in path("drafts.**"))] | order(sortOrder asc, name asc) {
-  _id, name, "id": slug.current, category, shortDescription,
+  _id, name, "id": slug.current, categories, category, shortDescription,
   description[]{_type, children[]{text}},
-  ageMonths, ageLabel, sex, fivfelv, company, needs,
+  birthDate, sex, fivfelv, company, needs,
   photos[]{_key, alt, caption, isCover, "url": image.asset->url}
 }`;
 const publishedPagesQuery = `*[_type == "pageContent" && !(_id in path("drafts.**"))] {
-  "slug": slug.current, eyebrow, heading, intro, contentFields[]{key, kind, value, items, structuredData}
+  "slug": slug.current, eyebrow, heading, intro, contentFields[]{key, kind, value, items, structuredData}, images[]{key, alt, "url": image.asset->url}
 }`;
 const publishedSettingsQuery = `*[_type == "siteSettings" && !(_id in path("drafts.**"))][0] {
   name, shortName, city, tagline, footerTagline, email, nip, regon, socialLinks, dropPoints, links[]{key, label, url}
@@ -31,22 +37,57 @@ function toCat(record: any) {
         .join("\n\n")
     : typeof record.description === "string" ? record.description : "";
   const description = longDescription || record.shortDescription || "";
+  const age = getCatAge(record.birthDate);
+  const categories = record.categories?.length ? record.categories : record.category ? [record.category] : [];
+  const status = ["urgent", "adoption", "foster", "patronage", "adopted", "rainbow"].find((category) => categories.includes(category)) || "adoption";
   return {
     id: record.id || record._id.replace(/^cat-/, ""),
     name: record.name,
-    status: record.category,
-    ageMonths: record.ageMonths ?? null,
+    status,
+    categories,
+    birthDate: record.birthDate || "",
+    ageMonths: age.months,
     sex: record.sex || "",
     sexLabel: record.sex || "",
-    ageLabel: record.ageLabel || "",
+    ageLabel: age.label,
     fivfelv: record.fivfelv || "",
     company: record.company || "",
     photo: cover?.url || "/assets/cat-photo-placeholder.svg",
     photos: gallery.map((photo: any) => photo.url),
     description,
     wishes: record.needs || [],
-    seasonal: record.category === "patronage",
+    seasonal: categories.includes("patronage"),
   };
+}
+
+function getCatAge(birthDate?: string, now = new Date()) {
+  if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return { months: null, label: "" };
+  const birth = new Date(`${birthDate}T00:00:00Z`);
+  if (!Number.isFinite(birth.getTime()) || birth.toISOString().slice(0, 10) !== birthDate) return { months: null, label: "" };
+
+  const todayParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Warsaw",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const today = Object.fromEntries(todayParts.map(({ type, value }) => [type, Number(value)]));
+  let months = (today.year - birth.getUTCFullYear()) * 12 + (today.month - (birth.getUTCMonth() + 1));
+  if (today.day < birth.getUTCDate()) months -= 1;
+  if (months < 0) return { months: null, label: "" };
+  if (months === 0) return { months, label: "poniżej miesiąca" };
+
+  const plural = (value: number, one: string, few: string, many: string) => {
+    if (value % 10 === 1 && value % 100 !== 11) return one;
+    if (value % 10 >= 2 && value % 10 <= 4 && (value % 100 < 12 || value % 100 > 14)) return few;
+    return many;
+  };
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  if (years === 0) return { months, label: `${months} ${plural(months, "miesiąc", "miesiące", "miesięcy")}` };
+  const yearLabel = `${years} ${plural(years, "rok", "lata", "lat")}`;
+  const label = remainder ? `${yearLabel} i ${remainder} ${plural(remainder, "miesiąc", "miesiące", "miesięcy")}` : yearLabel;
+  return { months, label };
 }
 
 export async function getSiteContent() {
@@ -66,6 +107,7 @@ export async function getSiteContent() {
       if (page.eyebrow !== undefined) current.eyebrow = page.eyebrow;
       if (page.heading !== undefined) current.title = page.heading;
       if (page.intro !== undefined) current.intro = page.intro;
+      if (page.images?.length) current.images = page.images.filter((image: any) => image.key && image.url);
       for (const field of page.contentFields || []) {
         if (!field.key) continue;
         if (field.kind === "list") current[field.key] = field.items || [];

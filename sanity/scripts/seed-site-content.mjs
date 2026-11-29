@@ -34,6 +34,8 @@ const labels = {
   manualUpdateNote: "Informacja przy zbiórkach",
   firstTitle: "Nagłówek 1,5%",
   firstText: "Opis 1,5%",
+  spendingTitle: "Na co przeznaczamy środki z 1,5% podatku?",
+  spendingText: "Opis wydatków pokrywanych z 1,5% podatku",
   whyTitle: "Dlaczego Młodzi-Młodym",
   whyText: "Opis współpracy z Fundacją",
   notice: "Ważna informacja podatkowa",

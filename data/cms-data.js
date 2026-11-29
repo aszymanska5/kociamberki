@@ -196,10 +196,10 @@ window.KOCIAMBERKI_CMS = {
         ] }
       ]
     },
-    santa: {
-      eyebrow: "Całoroczny Koci Mikołaj",
+    patronat: {
+      eyebrow: "Patronat",
       title: "Konkretne potrzeby. Konkretne kocie pyszczki.",
-      intro: "Zostań Mikołajem wybranego kota i pomóż rzeczami, których naprawdę potrzebuje. Wysyłka darów odbywa się bezpośrednio do punktu wskazanego w instrukcji."
+      intro: "Zostań patronem wybranego kota i pomóż rzeczami, których naprawdę potrzebuje. Wysyłka darów odbywa się bezpośrednio do punktu wskazanego w instrukcji."
     },
     adopted: {
       eyebrow: "Dobre wieści",

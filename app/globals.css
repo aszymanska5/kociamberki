@@ -189,3 +189,14 @@
 @media(max-width:850px){.cat-profile-image.is-landscape{height:min(58vw,300px);min-height:170px}}
 @media(max-width:620px){.cat-profile-image.is-landscape{height:min(62vw,235px);min-height:150px}}
 @media(max-width:620px){.hero-copy{margin:18px 0 0;padding:14px 16px;border:1px solid #ffffffa8;border-radius:18px;background:#faf8f5c9;color:#4d5651;line-height:1.65;text-shadow:none;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 8px 24px #30291f14}}
+
+.volunteer-photo{display:block;width:min(100%,900px);max-height:520px;margin:28px auto;border:1px solid var(--line);border-radius:24px;object-fit:cover}
+
+@media(max-width:620px){.hero-copy{width:min(74%,300px);max-width:300px;margin-left:0;padding:13px 14px;background:#faf8f5ed;line-height:1.58}.hero-actions{justify-content:center;width:100%;margin-top:18px}.hero-actions .button{margin-inline:auto}}
+
+/* A cooler, softer action palette that sits well with the warm page background. */
+.button{background:#53677d}
+.button.amber{background:#806477;color:#fff}
+.feature-list i{color:#71839a}
+.volunteer-join .button{background:#806477;color:#fff}
+.button:focus-visible{outline:3px solid #a899ad;outline-offset:3px}

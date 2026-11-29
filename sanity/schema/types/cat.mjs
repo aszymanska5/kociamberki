@@ -21,12 +21,11 @@ export const cat = defineType({
   fields: [
     defineField({ name: "name", title: "Imię", type: "string", group: "profile", validation: (rule) => rule.required() }),
     defineField({ name: "slug", title: "Adres profilu", type: "slug", group: "profile", options: { source: "name", maxLength: 80 }, validation: (rule) => rule.required() }),
-    defineField({ name: "category", title: "Kategoria", type: "string", group: "profile", options: { list: catCategories, layout: "dropdown" }, validation: (rule) => rule.required() }),
+    defineField({ name: "categories", title: "Kategorie", description: "Kot może należeć do kilku kategorii jednocześnie.", type: "array", group: "profile", of: [{ type: "string", options: { list: catCategories } }], validation: (rule) => rule.min(1).required() }),
     defineField({ name: "shortDescription", title: "Krótki opis", type: "text", rows: 3, group: "profile" }),
     defineField({ name: "description", title: "Opis profilu", type: "array", of: [{ type: "block" }], group: "profile" }),
     defineField({ name: "sex", title: "Płeć", type: "string", options: { list: [{ title: "Kotka", value: "Kotka" }, { title: "Kocur", value: "Kocur" }] }, group: "profile" }),
-    defineField({ name: "ageMonths", title: "Wiek w miesiącach (do filtrów)", type: "number", validation: (rule) => rule.min(0), group: "profile" }),
-    defineField({ name: "ageLabel", title: "Wiek wyświetlany na stronie", type: "string", group: "profile" }),
+    defineField({ name: "birthDate", title: "Przybliżona data urodzenia", description: "Wpisz przybliżoną datę. Wiek na stronie i w filtrach będzie obliczany automatycznie.", type: "date", group: "profile" }),
     defineField({ name: "fivfelv", title: "FIV / FeLV", type: "string", group: "profile" }),
     defineField({ name: "company", title: "Towarzystwo innych kotów", type: "text", rows: 2, group: "profile" }),
     defineField({ name: "photos", title: "Galeria zdjęć", type: "array", group: "photos", of: [{ type: "object", name: "catPhoto", title: "Zdjęcie", fields: [
@@ -40,5 +39,5 @@ export const cat = defineType({
     defineField({ name: "sortOrder", title: "Kolejność na liście", type: "number", group: "profile" }),
   ],
   orderings: [{ title: "Kolejność na stronie", name: "sortOrder", by: [{ field: "sortOrder", direction: "asc" }, { field: "name", direction: "asc" }] }],
-  preview: { select: { title: "name", subtitle: "category", media: "photos.0.image" } },
+  preview: { select: { title: "name", subtitle: "categories.0", media: "photos.0.image" } },
 });

@@ -1,6 +1,6 @@
 # Kociamberki — opis projektu i prompt do wdrożenia CMS
 
-Stan repozytorium: 29 listopada 2026. Dokument opisuje stan kodu widoczny lokalnie i wymagania przekazane przez właścicielkę strony. Nie jest potwierdzeniem, że ostatni commit jest już aktywny na domenie.
+Stan repozytorium: 29 listopada 2026 (aktualizacja zmian CMS i treści). Dokument opisuje stan kodu widoczny lokalnie i wymagania przekazane przez właścicielkę strony. Nie jest potwierdzeniem, że ostatni commit jest już aktywny na domenie.
 
 ## 1. Projekt w skrócie
 
@@ -10,12 +10,12 @@ Kociamberki – Mrucząca Przystań to polska strona stowarzyszenia pomagająceg
 
 - Aplikacja jest napisana w Next.js 16 z App Routerem, Reactem 19 i TypeScriptem.
 - Główna strona oraz komponenty znajdują się w `app/`; wspólny interfejs strony jest w `app/components/site-app.tsx`.
-- Dane treści są wydzielone od komponentów w `data/cms-data.mjs`, ale nadal są stałą importowaną w kodzie. Nie ma jeszcze prawdziwego CMS-u, panelu ani logowania redaktorów.
+- Dane zapasowe treści są wydzielone w `data/cms-data.mjs`. Sanity Studio jest osadzone pod `/panel`; publikowane treści są pobierane po stronie serwera, a szkice pozostają w Studio. Import istniejących profili i stron utworzył szkice.
 - Profile kotów mają osobne adresy `/kot/[slug]`. Pozostałe sekcje strony są przełączane przez adresy z hashem, np. `/#adopcja`.
 - W repozytorium jest 17 profili kotów i zdjęcia w `public/assets/cats/`. Część zdjęć jest już w galeriach wielozdjęciowych.
 - Dostępne kategorie/statusy w danych to: pilnie do adopcji, do adopcji, dom tymczasowy, patronat, adoptowane i Za Tęczowym Mostem.
 - Interfejs ma filtrowanie kotów, galerię zdjęć, profile, sekcje wsparcia, listy potrzeb, kontakt, stopkę i baner cookies.
-- W aktualnym kodzie są dopracowane karty i statusy kotów, filtry z przyciskiem czyszczenia, galerie bez strzałek przy jednym zdjęciu, obsługa poziomych zdjęć, sekcje „Koty w potrzebie” i „Za Tęczowym Mostem”, poprawki mobilnych list potrzeb, przycisków i stopki.
+- W aktualnym kodzie są dopracowane karty i statusy kotów, filtry z przyciskiem czyszczenia, galerie bez strzałek przy jednym zdjęciu, obsługa poziomych zdjęć, sekcje „Patronat” i „Za Tęczowym Mostem”, poprawki mobilnych list potrzeb, przycisków i stopki.
 - Strona główna ma mobilny kadr zdjęcia widoczny przez sekcję „O nas”, jasny półprzezroczysty panel tekstu oraz tylko przycisk „Poznaj koty” w górnej sekcji.
 - Link Facebooka do grupy jest przypisany wyłącznie do bazarku; w pozostałych sekcjach Facebook prowadzi do oficjalnej strony Kociamberków.
 - Część danych profili nadal zawiera `Lorem ipsum`, puste opisy lub puste dane wieku/płci. Treści nieuzupełnionych nie wolno zgadywać.
@@ -38,7 +38,7 @@ Panel ma być prosty dla wolontariuszki, po polsku, wygodny na komputerze i tele
 
 ### Koty i kategorie
 
-Przy edycji każdego kota ma być wyraźny, prosty wybór kategorii/statusu — najlepiej lista/select z przyciskiem „Zapisz” lub „Opublikuj”, a nie ręczne wpisywanie technicznego statusu. Kategorie muszą sterować tym, w których listach i sekcjach kot jest wyświetlany:
+Przy edycji każdego kota ma być wyraźny, prosty wybór kategorii/statusu — najlepiej lista/select z przyciskiem „Zapisz” lub „Opublikuj”, a nie ręczne wpisywanie technicznego statusu. Kategorie muszą być wielokrotnego wyboru i sterować listami: kot przypisany do pilnej adopcji oraz patronatu ma pojawiać się w obu sekcjach. Bez ustawionych filtrów lista adopcyjna pokazuje wszystkie koty z kategorią adopcyjną, także gdy część ich cech jest pusta:
 
 1. Pilnie do adopcji
 2. Do adopcji
@@ -47,7 +47,7 @@ Przy edycji każdego kota ma być wyraźny, prosty wybór kategorii/statusu — 
 5. Adoptowane
 6. Za Tęczowym Mostem
 
-Wszystkie pola opisowe profilu muszą być edytowalne: imię, przyjazny adres profilu, krótki opis, dłuższa biografia, płeć, wiek, FIV/FeLV, informacja o towarzystwie innych kotów, lista potrzeb/życzeń, teksty i etykiety widoczne w profilu. Puste i niepotwierdzone informacje mają pozostać puste albo widoczne jako „do uzupełnienia”; nie wpisuj wymyślonych danych medycznych, wieku ani charakteru.
+Wszystkie pola opisowe profilu muszą być edytowalne: imię, przyjazny adres profilu, krótki opis, dłuższa biografia, płeć, przybliżona data urodzenia (wiek wyliczany automatycznie), FIV/FeLV, informacja o towarzystwie innych kotów, lista potrzeb/życzeń, teksty i etykiety widoczne w profilu. Puste i niepotwierdzone informacje mają pozostać puste albo widoczne jako „do uzupełnienia”; nie wpisuj wymyślonych danych medycznych, wieku ani charakteru.
 
 ### Zdjęcia i kadrowanie
 
@@ -57,7 +57,9 @@ Wszystkie pola opisowe profilu muszą być edytowalne: imię, przyjazny adres pr
 - Obsługuj zdjęcia pionowe i poziome. Galeria profilu ma pokazywać zdjęcie w całości, z estetycznym tłem/polem obrazu, bez rozciągania. Karta listy może mieć własną miniaturę z kadrowaniem i punktem skupienia.
 - Dodaj tekst alternatywny do zdjęć. Podczas zmiany zdjęcia głównego sprawdź podgląd karty i profilu na telefonie i komputerze.
 
-### Pozostałe edytowalne treści
+### Zdjęcia stron głównych i treści mają być edytowalne w CMS; przewidziane są pola dla zdjęcia głównego, sekcji pomocy i zdjęcia wolontariatu.
+
+Pozostałe edytowalne treści
 
 Przenieś do CMS wszystkie teksty i konfigurowalne treści strony, które dziś siedzą w `data/cms-data.mjs` lub są wpisane bezpośrednio w JSX. Obejmuje to stronę główną, nagłówki/etykiety sekcji, opisy, teksty przycisków, treści zasad adopcji i domu tymczasowego, listy potrzeb i przykłady produktów, wolontariat, dane kontaktowe i społecznościowe, punkty dostawy, bazarek, wsparcie finansowe, zbiórki, 1,5% podatku, tekst stopki i politykę prywatności.
 
@@ -80,7 +82,7 @@ Podstawowa integracja i pliki konfiguracyjne są przygotowane. Przed użyciem CM
 
 1. Dostęp publiczny datasetu `production` i CORS dla `http://localhost:3000` oraz `https://www.kociamberki.me` zostały skonfigurowane i potwierdzone. W razie zmiany hosta trzeba dopisać dokładny nowy origin.
 2. Potwierdzić bieżący deployment i adresy domen w Vercel, w tym czy domena bez `www` przekierowuje na kanoniczny adres.
-3. Uruchomić import istniejących profili, zdjęć i treści jako szkiców; przejrzeć w Studio importowane dane i nie publikować placeholderów ani niepotwierdzonych informacji.
+3. Import istniejących profili, zdjęć i treści do szkiców został wykonany. Uruchomić `sanity/scripts/migrate-cms-v2.mjs` z nowym tokenem, aby przenieść kategorie, zmienić nazwę szkicu sekcji Patronat, dodać opis 1,5% i ustawić zdjęcia strony głównej. Następnie przejrzeć szkice; migracja niczego nie publikuje.
 4. Ulepszyć edycję treści o złożonej strukturze: obecnie część jest w polu JSON, co nie jest wygodnym edytorem dla wolontariuszki.
 5. Dokończyć walidację pól/slugów, wygodny podgląd szkiców i obsługę odświeżania po publikacji.
 6. Sprawdzić pełny przepływ: dodanie i kategoryzacja kota, edycja opisu, zdjęcia poziome/pionowe, kadrowanie, publikacja, karta/profil/filtry, mobile/desktop oraz brak ujawnienia sekretów.
@@ -105,10 +107,19 @@ Podstawowa integracja i pliki konfiguracyjne są przygotowane. Przed użyciem CM
 - Po imporcie podłączono długie opisy profilu do publicznej strony i ukryto puste fakty zamiast renderowania „Lorem ipsum”.
 - Następny krok właścicielki: unieważnić token importowy w Sanity Manage (jego wpis usunięto już z lokalnego `.env.local`). Otworzyć `/panel`, przejrzeć szkice kotów i stron, uzupełnić zatwierdzone opisy/fakty, a dopiero potem publikować. Przed pełnym użyciem CMS trzeba poprawić edytor złożonych treści (część nadal jest JSON), zalogować się i przetestować Studio, zrobić Preview Vercel oraz sprawdzić pełną ścieżkę publikacji i odczytu. Produkcja nie była wdrażana.
 
+### Aktualizacja zmian CMS i treści — 29 listopada 2026
+
+- Wiek kota jest wyliczany z przybliżonej daty urodzenia. Filtry traktują cechy puste jako brak kryterium, gdy odpowiedni filtr nie jest ustawiony.
+- Kategorie kota są wielokrotnego wyboru; np. kot pilnie szukający domu może być równocześnie objęty patronatem i występować w obu sekcjach.
+- Publiczna nazwa sekcji i adres hash to „Patronat” / `#patronat`. Kod strony nie wyświetla starej nazwy. W istniejącym szkicu Sanity pozostała stara nazwa identyfikatora; skrypt migracji przygotowuje jej zmianę.
+- Edytowalne zdjęcia stron są obsługiwane w schemacie: zdjęcie główne, sekcja pomocy i wolontariat. Zdjęcia domyślne głównej są dodawane do szkicu przez migrację.
+- W sekcji 1,5% dodano podany opis przeznaczenia środków. Migracja aktualizuje go również w szkicu Sanity.
+- Migracja istniejących szkiców wymaga lokalnego tokenu Editor i nie publikuje treści. Tokena nie ma w repozytorium.
+
 ## 7. Kryteria odbioru
 
-- Właścicielka może zalogować się do panelu i bez kodu dodać kota, edytować wszystkie opisy, przypisać go do jednej z kategorii i opublikować.
-- Po zmianie kategorii kot pojawia się na właściwej liście i znika z poprzedniej; istniejące zasady dla kart, filtrów i profili nadal działają.
+- Właścicielka może zalogować się do panelu i bez kodu dodać kota, edytować wszystkie opisy, przypisać go do jednej lub kilku kategorii i opublikować.
+- Po zmianie kategorii kot pojawia się na wszystkich właściwych listach; istniejące zasady dla kart, filtrów i profili nadal działają.
 - Można załadować zdjęcie pionowe i poziome, ustawić zdjęcie główne, zmienić kolejność, wykadrować miniaturę i obejrzeć pełne zdjęcie w profilu bez rozciągania.
 - Szkic nie jest publiczny; publikacja odświeża stronę Vercel bez ręcznego kodowego wdrożenia.
 - Istniejące strony, linki, responsywność i treści zatwierdzone przez stowarzyszenie pozostają poprawne.
@@ -126,14 +137,14 @@ Zanim zmienisz kod:
 3. Nie nadpisuj istniejących lokalnych zmian. Nie zgaduj brakujących danych kotów ani informacji organizacyjnych.
 4. Zrób krótki audyt i zaproponuj kolejność prac. Następnie wykonuj zadanie; jeśli potrzebny jest dostęp do konta/sekret, przygotuj kod i poproś tylko o dokładnie brakujący krok konfiguracyjny.
 
-Stan: Next.js 16 App Router, React 19, TypeScript. Treści są obecnie w data/cms-data.mjs i część jest hardkodowana w app/components/site-app.tsx. Panel CMS jeszcze nie istnieje. Repozytorium: aszymanska5/kociamberki, main. Właścicielka ma projekt Vercel i domenę www.kociamberki.me; przed uznaniem produkcji za aktualną sprawdź Vercel Deployment i przypisanie domeny. Next.js ustawia output: export tylko przy GITHUB_PAGES=true; Vercel ma działać bez tej zmiennej. W repo nadal jest workflow GitHub Pages, więc nie zakładaj, że oba hostingi są tym samym.
+Stan: Next.js 16 App Router, React 19, TypeScript. Treści są obecnie w data/cms-data.mjs i część jest hardkodowana w app/components/site-app.tsx. Sanity Studio jest osadzone pod `/panel`. Repozytorium: aszymanska5/kociamberki, main. Właścicielka ma projekt Vercel i domenę www.kociamberki.me; przed uznaniem produkcji za aktualną sprawdź Vercel Deployment i przypisanie domeny. Next.js ustawia output: export tylko przy GITHUB_PAGES=true; Vercel ma działać bez tej zmiennej. W repo nadal jest workflow GitHub Pages, więc nie zakładaj, że oba hostingi są tym samym.
 
 Rekomendowany kierunek: Sanity + Sanity Studio pod /panel na Vercel, jeśli da się to bezpiecznie osadzić w tym App Routerze; w przeciwnym razie uzasadnij prostszy, hostowany adres Studio. Używaj oficjalnej integracji Sanity z Next.js, publikowanych danych dla gości, autoryzacji Sanity do edycji i wspieranego mechanizmu live/revalidation. Nie pisz własnego systemu haseł ani bazy użytkowników.
 
 Wymagania funkcjonalne:
 - CMS ma zarządzać wszystkimi widocznymi opisami, nagłówkami/etykietami i konfigurowalnymi tekstami strony: strona główna, koty, potrzeby rzeczowe, patronat/Koty w potrzebie, dom stały, dom tymczasowy, wolontariat, kontakt, bazarek, wsparcie finansowe/zbiórki, 1,5%, Ocalone Łapki, stopka i polityka prywatności. Sprawdź komponenty, żeby przenieść też istotne teksty z JSX, nie tylko obiekt danych.
-- Kot musi mieć łatwe pole wyboru kategorii/statusu i akcję zapisu/publikacji: Pilnie do adopcji, Do adopcji, Dom tymczasowy, Koty w potrzebie/Patronat, Adoptowane, Za Tęczowym Mostem. Kategoria steruje listą, w której kot się pokazuje.
-- Edytowalne mają być wszystkie opisowe dane profilu: nazwa, slug, opisy, płeć, wiek, FIV/FeLV, towarzystwo, lista potrzeb/życzeń oraz teksty widoczne w profilu. Nie publikuj placeholderów Lorem ipsum jako prawdziwych faktów; zachowuj puste pola/do uzupełnienia tam, gdzie brak potwierdzonych danych.
+- Kot musi mieć łatwe pole wielokrotnego wyboru kategorii i akcję zapisu/publikacji: Pilnie do adopcji, Do adopcji, Dom tymczasowy, Koty w potrzebie/Patronat, Adoptowane, Za Tęczowym Mostem. Kategorie sterują listami; ten sam kot może być równocześnie w pilnej adopcji i patronacie.
+- Edytowalne mają być wszystkie opisowe dane profilu: nazwa, slug, opisy, płeć, przybliżona data urodzenia (wiek wyliczany automatycznie), FIV/FeLV, towarzystwo, lista potrzeb/życzeń oraz teksty widoczne w profilu. Nie publikuj placeholderów Lorem ipsum jako prawdziwych faktów; zachowuj puste pola/do uzupełnienia tam, gdzie brak potwierdzonych danych.
 - Obsłuż wiele zdjęć profilu, upload, zmianę kolejności, usuwanie, wybór głównego zdjęcia, alt text i kadrowanie/focal point. Zachowaj oryginał. Karty mogą mieć własne kadrowane miniatury. Profil ma pokazywać całe zdjęcie poziome i pionowe bez rozciągania; sprawdź, że poziome ujęcia nie powodują chaosu w galerii ani kartach.
 - Migracja obejmuje 17 istniejących kotów i wszystkie wspierane obecne treści/ustawienia. Nie zgub zdjęć public/assets/cats, linków ani statusów.
 - CMS ma wspierać szkic/publikację. Szkice i preview widzi tylko zalogowana osoba. Zmiana treści ma aktualizować Vercel bez pushu kodu.
